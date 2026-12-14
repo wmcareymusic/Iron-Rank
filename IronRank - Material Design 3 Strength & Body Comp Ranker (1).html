@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronRank — Material Design 3 Hevy Pro Lift & Body Comp Ranker</title>
+  <!-- PWA & Home Screen App Meta Tags (Option 1: Geometric Barbell Shield) -->
+  <meta name="theme-color" content="#111318" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IronRank" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23232933'/%3E%3Cstop offset='100%25' stop-color='%2312151B'/%3E%3C/linearGradient%3E%3ClinearGradient id='blueGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3ClinearGradient id='cyanGrad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237DD3FC'/%3E%3Cstop offset='100%25' stop-color='%230284C7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='16' y='16' width='480' height='480' rx='112' fill='url(%23bg)' stroke='%23475569' stroke-width='8'/%3E%3Crect x='34' y='34' width='444' height='444' rx='96' fill='none' stroke='%23334155' stroke-width='3'/%3E%3Cpath d='M256 76 L396 136 L396 204 L368 204 L368 154 L256 106 L144 154 L144 204 L116 204 L116 136 Z' fill='url(%23blueGrad)'/%3E%3Cpath d='M256 132 L344 170 L344 202 L256 164 L168 202 L168 170 Z' fill='url(%23cyanGrad)'/%3E%3Cpath d='M256 184 L322 212 L322 238 L256 210 L190 238 L190 212 Z' fill='%2338BDF8'/%3E%3Cpath d='M138 302 L166 302 L166 334 L256 382 L346 334 L346 302 L374 302 L374 350 L256 414 L138 350 Z' fill='url(%23blueGrad)'/%3E%3Cpath d='M174 302 L202 302 L202 318 L256 346 L310 318 L310 302 L338 302 L338 334 L256 376 L174 334 Z' fill='url(%23cyanGrad)'/%3E%3Crect x='64' y='246' width='384' height='24' rx='8' fill='url(%23cyanGrad)'/%3E%3Crect x='92' y='214' width='26' height='88' rx='9' fill='url(%23blueGrad)' stroke='%237DD3FC' stroke-width='2'/%3E%3Crect x='126' y='194' width='34' height='128' rx='11' fill='url(%23cyanGrad)' stroke='%23BAE6FD' stroke-width='2'/%3E%3Crect x='394' y='214' width='26' height='88' rx='9' fill='url(%23blueGrad)' stroke='%237DD3FC' stroke-width='2'/%3E%3Crect x='352' y='194' width='34' height='128' rx='11' fill='url(%23cyanGrad)' stroke='%23BAE6FD' stroke-width='2'/%3E%3Crect x='176' y='245' width='160' height='26' rx='6' fill='%230F172A'/%3E%3Crect x='180' y='248' width='152' height='20' rx='5' fill='url(%23cyanGrad)'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="pwaManifestLink" rel="manifest" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Roboto, Roboto Mono & Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       MATERIAL DESIGN 3 (MATERIAL YOU) COLOR TOKENS & TONAL SURFACES
+       ========================================================================== */
+    :root, [data-theme="dark"] {
+      --md-sys-color-background: #111318;
+      --md-sys-color-surface: #111318;
+      --md-sys-color-surface-dim: #111318;
+      --md-sys-color-surface-container-lowest: #0C0E13;
+      --md-sys-color-surface-container-low: #191C20;
+      --md-sys-color-surface-container: #1D2024;
+      --md-sys-color-surface-container-high: #282A2F;
+      --md-sys-color-surface-container-highest: #33353A;
+
+      --md-sys-color-on-surface: #E2E2E9;
+      --md-sys-color-on-surface-variant: #C4C6D0;
+      --md-sys-color-outline: #8D9199;
+      --md-sys-color-outline-variant: #43474E;
+
+      --md-sys-color-primary: #A8C7FA;
+      --md-sys-color-on-primary: #062E6F;
+      --md-sys-color-primary-container: #0842A0;
+      --md-sys-color-on-primary-container: #D3E3FD;
+
+      --md-sys-color-secondary: #BBC7DB;
+      --md-sys-color-on-secondary: #253140;
+      --md-sys-color-secondary-container: #3B4858;
+      --md-sys-color-on-secondary-container: #D7E3F7;
+
+      --md-sys-color-tertiary: #DCBCE0;
+      --md-sys-color-on-tertiary: #3F2844;
+      --md-sys-color-tertiary-container: #563E5C;
+      --md-sys-color-on-tertiary-container: #F9D8FD;
+
+      --md-sys-color-error: #FFB4AB;
+      --md-sys-color-on-error: #690005;
+      --md-sys-color-error-container: #93000A;
+      --md-sys-color-on-error-container: #FFDAD6;
+
+      --md-sys-color-success: #82DB9E;
+      --md-sys-color-success-container: #00522A;
+      --md-sys-color-on-success-container: #A4F6BA;
+
+      --md-sys-color-inverse-surface: #E2E2E9;
+      --md-sys-color-inverse-on-surface: #2E3036;
+      --md-sys-color-inverse-primary: #1B5FA7;
+
+      --md-state-hover: rgba(226, 226, 233, 0.08);
+      --md-state-pressed: rgba(226, 226, 233, 0.12);
+    }
+
+    [data-theme="light"] {
+      --md-sys-color-background: #F9F9FF;
+      --md-sys-color-surface: #F9F9FF;
+      --md-sys-color-surface-dim: #D9D9E0;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #F3F3FA;
+      --md-sys-color-surface-container: #EDEDF4;
+      --md-sys-color-surface-container-high: #E7E8EE;
+      --md-sys-color-surface-container-highest: #E2E2E9;
+
+      --md-sys-color-on-surface: #191C20;
+      --md-sys-color-on-surface-variant: #43474E;
+      --md-sys-color-outline: #74777F;
+      --md-sys-color-outline-variant: #C4C6D0;
+
+      --md-sys-color-primary: #1B5FA7;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #D3E3FD;
+      --md-sys-color-on-primary-container: #001C3B;
+
+      --md-sys-color-secondary: #535F70;
+      --md-sys-color-on-secondary: #FFFFFF;
+      --md-sys-color-secondary-container: #D7E3F7;
+      --md-sys-color-on-secondary-container: #101C2B;
+
+      --md-sys-color-tertiary: #6E5675;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #F9D8FD;
+      --md-sys-color-on-tertiary-container: #27142F;
+
+      --md-sys-color-error: #BA1A1A;
+      --md-sys-color-on-error: #FFFFFF;
+      --md-sys-color-error-container: #FFDAD6;
+      --md-sys-color-on-error-container: #410002;
+
+      --md-sys-color-success: #146C38;
+      --md-sys-color-success-container: #A4F6BA;
+      --md-sys-color-on-success-container: #00210D;
+
+      --md-sys-color-inverse-surface: #2E3036;
+      --md-sys-color-inverse-on-surface: #F0F0F7;
+      --md-sys-color-inverse-primary: #A8C7FA;
+
+      --md-state-hover: rgba(25, 28, 32, 0.08);
+      --md-state-pressed: rgba(25, 28, 32, 0.12);
+    }
+
+    body {
+      font-family: 'Roboto', system-ui, sans-serif;
+      background-color: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-surface);
+      transition: background-color 200ms cubic-bezier(0.2, 0, 0, 1), color 200ms cubic-bezier(0.2, 0, 0, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    /* Material Symbols Rounded Defaults */
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+      user-select: none;
+      line-height: 1;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+
+    /* M3 Tonal Surface Helpers */
+    .m3-surface { background-color: var(--md-sys-color-surface); }
+    .m3-surface-low { background-color: var(--md-sys-color-surface-container-low); }
+    .m3-surface-container { background-color: var(--md-sys-color-surface-container); }
+    .m3-surface-high { background-color: var(--md-sys-color-surface-container-high); }
+    .m3-surface-highest { background-color: var(--md-sys-color-surface-container-highest); }
+    .m3-border-variant { border-color: var(--md-sys-color-outline-variant); }
+    .m3-text-variant { color: var(--md-sys-color-on-surface-variant); }
+    .m3-text-primary { color: var(--md-sys-color-primary); }
+
+    /* M3 Interactive State Layers */
+    .m3-state-layer {
+      position: relative;
+      overflow: hidden;
+      transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .m3-state-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: transparent;
+      pointer-events: none;
+      transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .m3-state-layer:hover::after {
+      background-color: var(--md-state-hover);
+    }
+    .m3-state-layer:active::after {
+      background-color: var(--md-state-pressed);
+    }
+
+    /* M3 Buttons */
+    .m3-btn-filled {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border-radius: 9999px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .m3-btn-tonal {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-radius: 9999px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .m3-btn-outlined {
+      background-color: transparent;
+      color: var(--md-sys-color-primary);
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 9999px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .m3-btn-text {
+      background-color: transparent;
+      color: var(--md-sys-color-primary);
+      border-radius: 9999px;
+      font-weight: 500;
+    }
+
+    /* M3 Filter Chip */
+    .m3-filter-chip {
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .m3-filter-chip.selected {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent;
+      padding-left: 8px;
+    }
+
+    /* M3 Segmented Button Group */
+    .m3-segmented-group {
+      display: inline-flex;
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 9999px;
+      overflow: hidden;
+      height: 36px;
+    }
+    .m3-segment-btn {
+      padding: 0 14px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--md-sys-color-on-surface);
+      background-color: transparent;
+      border-right: 1px solid var(--md-sys-color-outline);
+      transition: background-color 150ms ease;
+    }
+    .m3-segment-btn:last-child {
+      border-right: none;
+    }
+    .m3-segment-btn.selected {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    /* M3 Switch */
+    .m3-switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      border: 2px solid var(--md-sys-color-outline);
+      position: relative;
+      cursor: pointer;
+      transition: all 180ms cubic-bezier(0.2, 0, 0, 1);
+      flex-shrink: 0;
+    }
+    .m3-switch-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-outline);
+      position: absolute;
+      top: 50%;
+      left: 4px;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .m3-switch.checked {
+      background-color: var(--md-sys-color-primary);
+      border-color: var(--md-sys-color-primary);
+    }
+    .m3-switch.checked .m3-switch-thumb {
+      width: 22px;
+      height: 22px;
+      left: 20px;
+      background-color: var(--md-sys-color-on-primary);
+      color: var(--md-sys-color-primary);
+    }
+
+    /* M3 Outlined Text Field with Floating Label */
+    .m3-field {
+      position: relative;
+    }
+    .m3-field input, .m3-field select {
+      width: 100%;
+      background-color: transparent;
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 8px;
+      padding: 14px 14px 10px 14px;
+      font-size: 0.875rem;
+      color: var(--md-sys-color-on-surface);
+      outline: none;
+      transition: border-color 150ms ease, border-width 150ms ease;
+    }
+    .m3-field input:focus, .m3-field select:focus {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+    }
+    .m3-field label {
+      position: absolute;
+      left: 12px;
+      top: -8px;
+      padding: 0 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      pointer-events: none;
+    }
+    .m3-field-high label {
+      background-color: var(--md-sys-color-surface-container-high);
+    }
+    .m3-field input:focus + label, .m3-field select:focus + label {
+      color: var(--md-sys-color-primary);
+    }
+    select option {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* M3 Tonal Rank Badges */
+    .tier-bronze   { background-color: #3E2723; color: #FFCCBC; border: 1px solid #6D4C41; }
+    .tier-silver   { background-color: #37474F; color: #ECEFF1; border: 1px solid #607D8B; }
+    .tier-gold     { background-color: #4E342E; color: #FFE082; border: 1px solid #8D6E63; }
+    .tier-platinum { background-color: #004D40; color: #A7FFEB; border: 1px solid #00796B; }
+    .tier-diamond  { background-color: #0D47A1; color: #BBDEFB; border: 1px solid #1976D2; }
+    .tier-titan    { background-color: #4A148C; color: #E1BEE7; border: 1px solid #7B1FA2; }
+    .tier-olympian { background-color: #880E4F; color: #F8BBD0; border: 1px solid #C2185B; }
+
+    [data-theme="light"] .tier-bronze   { background-color: #EFEBE9; color: #4E342E; border-color: #BCAAA4; }
+    [data-theme="light"] .tier-silver   { background-color: #ECEFF1; color: #263238; border-color: #B0BEC5; }
+    [data-theme="light"] .tier-gold     { background-color: #FFF8E1; color: #6D4C41; border-color: #FFE082; }
+    [data-theme="light"] .tier-platinum { background-color: #E0F2F1; color: #004D40; border-color: #80CBC4; }
+    [data-theme="light"] .tier-diamond  { background-color: #E3F2FD; color: #0D47A1; border-color: #90CAF9; }
+    [data-theme="light"] .tier-titan    { background-color: #F3E5F5; color: #4A148C; border-color: #CE93D8; }
+    [data-theme="light"] .tier-olympian { background-color: #FCE4EC; color: #880E4F; border-color: #F48FB1; }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--md-sys-color-outline-variant); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- M3 Top App Bar (64px height, tonal surface, scrolled border) -->
+  <header id="topAppBar" class="m3-surface sticky top-0 z-30 border-b border-transparent transition-colors duration-200">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1.5 px-3 sm:gap-2 sm:px-6">
+      <!-- Leading Brand & Title (Option 1: Geometric Barbell Shield Emblem) -->
+      <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+        <div class="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl shadow-sm sm:h-10 sm:w-10" title="IronRank — Geometric Barbell Shield">
+          <svg viewBox="0 0 512 512" class="h-full w-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdrShieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#232933"/>
+                <stop offset="100%" stop-color="#12151B"/>
+              </linearGradient>
+              <linearGradient id="hdrBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#1D4ED8"/>
+              </linearGradient>
+              <linearGradient id="hdrCyanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7DD3FC"/>
+                <stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#hdrShieldBg)" stroke="#475569" stroke-width="10"/>
+            <rect x="30" y="30" width="452" height="452" rx="94" fill="none" stroke="#334155" stroke-width="4"/>
+            <path d="M256 76 L396 136 L396 204 L368 204 L368 154 L256 106 L144 154 L144 204 L116 204 L116 136 Z" fill="url(#hdrBlueGrad)"/>
+            <path d="M256 132 L344 170 L344 202 L256 164 L168 202 L168 170 Z" fill="url(#hdrCyanGrad)"/>
+            <path d="M256 184 L322 212 L322 238 L256 210 L190 238 L190 212 Z" fill="#38BDF8"/>
+            <path d="M138 302 L166 302 L166 334 L256 382 L346 334 L346 302 L374 302 L374 350 L256 414 L138 350 Z" fill="url(#hdrBlueGrad)"/>
+            <path d="M174 302 L202 302 L202 318 L256 346 L310 318 L310 302 L338 302 L338 334 L256 376 L174 334 Z" fill="url(#hdrCyanGrad)"/>
+            <rect x="64" y="246" width="384" height="24" rx="8" fill="url(#hdrCyanGrad)"/>
+            <rect x="92" y="214" width="26" height="88" rx="9" fill="url(#hdrBlueGrad)" stroke="#7DD3FC" stroke-width="2"/>
+            <rect x="126" y="194" width="34" height="128" rx="11" fill="url(#hdrCyanGrad)" stroke="#BAE6FD" stroke-width="2"/>
+            <rect x="394" y="214" width="26" height="88" rx="9" fill="url(#hdrBlueGrad)" stroke="#7DD3FC" stroke-width="2"/>
+            <rect x="352" y="194" width="34" height="128" rx="11" fill="url(#hdrCyanGrad)" stroke="#BAE6FD" stroke-width="2"/>
+            <rect x="176" y="245" width="160" height="26" rx="6" fill="#0F172A"/>
+            <rect x="180" y="248" width="152" height="20" rx="5" fill="url(#hdrCyanGrad)"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="truncate text-base font-bold tracking-tight sm:text-xl">IronRank</h1>
+            <span id="dataStatusDot" class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: var(--md-sys-color-tertiary);" title="Demo Mode"></span>
+            <span id="dataModeBadge" class="m3-surface-high m3-text-variant hidden shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium md:inline-block">
+              Demo Mode
+            </span>
+          </div>
+          <p class="m3-text-variant hidden truncate text-xs sm:block">Hevy Pro + Arboleaf Lean-Mass Strength Ranker</p>
+        </div>
+      </div>
+
+      <!-- Trailing M3 Actions (Compact & Non-Overlapping on Mobile) -->
+      <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+        <!-- Data & Research Methodology Button -->
+        <button onclick="openResearchModal()" class="m3-state-layer flex h-10 w-10 shrink-0 items-center justify-center rounded-full border m3-border-variant sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs" title="Data & Scientific Research Sources" aria-label="Data and Research Sources">
+          <span class="material-symbols-rounded m3-text-primary text-[19px]">science</span>
+          <span class="hidden lg:inline">Data & Research</span>
+        </button>
+
+        <!-- Manage Lifts Tonal Button -->
+        <button onclick="openManageLiftsModal()" class="m3-btn-tonal m3-state-layer flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-xs sm:px-3.5 sm:text-sm" title="Include or exclude lifts from dashboard and total rank">
+          <span class="material-symbols-rounded text-[18px]">checklist</span>
+          <span class="hidden md:inline">Manage Lifts</span>
+          <span id="rankedCountBadge" class="tabular-nums rounded-full px-1.5 py-0.5 text-[11px] font-bold" style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);">0/0</span>
+        </button>
+
+        <!-- Primary Filled Sync Button -->
+        <button id="syncBtn" onclick="syncHevyData()" class="m3-btn-filled m3-state-layer flex h-10 shrink-0 items-center gap-1.5 px-3 text-xs sm:px-4 sm:text-sm" title="Sync Hevy Pro Workouts & Biometrics">
+          <span id="syncIcon" class="material-symbols-rounded text-[18px]">sync</span>
+          <span id="syncBtnText" class="hidden sm:inline">Sync</span>
+        </button>
+
+        <!-- M3 Icon Button: Theme Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="m3-state-layer flex h-10 w-10 shrink-0 items-center justify-center rounded-full border m3-border-variant" title="Switch Light / Dark Material Theme" aria-label="Toggle color theme">
+          <span id="themeIcon" class="material-symbols-rounded text-[20px]">light_mode</span>
+        </button>
+
+        <!-- M3 Icon Button: Setup Drawer -->
+        <button onclick="toggleSettingsPanel()" class="m3-state-layer flex h-10 w-10 shrink-0 items-center justify-center rounded-full border m3-border-variant sm:w-auto sm:gap-1.5 sm:px-3 sm:text-sm" title="API Key & Lifter Profile Setup" aria-label="Setup">
+          <span class="material-symbols-rounded text-[20px]">tune</span>
+          <span class="hidden sm:inline">Setup</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+
+    <!-- Collapsible Setup & API Connection Card (M3 Surface Container Low, 24px radius) -->
+    <section id="settingsPanel" class="m3-surface-low m3-border-variant rounded-3xl border p-5 sm:p-6">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b m3-border-variant pb-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-rounded m3-text-primary text-[24px]">settings_applications</span>
+          <div>
+            <h2 class="text-base font-bold sm:text-lg">Hevy Pro Connection & Lifter Profile</h2>
+            <p class="m3-text-variant text-xs">Saved locally in your browser's storage. Direct read-only connection to api.hevyapp.com.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="installAppBtn" onclick="handleInstallAppClick()" class="m3-btn-outlined m3-state-layer flex h-9 items-center gap-1.5 px-3.5 text-xs">
+            <span class="material-symbols-rounded text-[16px]">install_mobile</span>
+            <span id="installAppBtnLabel">Install App</span>
+          </button>
+          <button onclick="loadDemoData()" class="m3-btn-tonal m3-state-layer flex h-9 items-center gap-1.5 px-3.5 text-xs">
+            <span class="material-symbols-rounded text-[16px]">science</span>
+            <span>Demo Data</span>
+          </button>
+          <button onclick="toggleSettingsPanel()" class="m3-btn-text m3-state-layer flex h-9 items-center gap-1 px-3 text-xs">
+            <span class="material-symbols-rounded text-[18px]">expand_less</span>
+            <span>Hide</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- M3 Outlined Text Fields Grid -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+        <!-- Hevy API Key -->
+        <div class="md:col-span-5">
+          <div class="m3-field flex items-center">
+            <input id="apiKeyInput" type="password" placeholder="Paste Hevy Pro API key..." />
+            <label for="apiKeyInput">Hevy Pro API Key</label>
+            <button onclick="toggleApiVisibility()" type="button" class="m3-state-layer absolute right-2 flex h-8 w-8 items-center justify-center rounded-full" title="Show/Hide API Key">
+              <span id="apiEyeIcon" class="material-symbols-rounded m3-text-variant text-[18px]">visibility</span>
+            </button>
+          </div>
+          <p class="m3-text-variant mt-1 px-1 text-[11px]">Hevy Web &rarr; Settings &rarr; Developer API</p>
+        </div>
+
+        <!-- Workout Fetch Depth -->
+        <div class="md:col-span-3">
+          <div class="m3-field">
+            <select id="workoutLimitInput">
+              <option value="20">Last 20 Workouts (Fast)</option>
+              <option value="50" selected>Last 50 Workouts (Standard)</option>
+              <option value="100">Last 100 Workouts (Full Cycle)</option>
+            </select>
+            <label for="workoutLimitInput">History Window</label>
+          </div>
+          <p class="m3-text-variant mt-1 px-1 text-[11px]">Best working sets in window</p>
+        </div>
+
+        <!-- Scoring Basis M3 Segmented Button -->
+        <div class="md:col-span-4">
+          <p class="m3-text-variant mb-1.5 text-xs font-medium">Bodyweight Ranking Formula</p>
+          <div class="m3-segmented-group w-full">
+            <button type="button" id="segModeLbm" onclick="setScoringMode('lbm')" class="m3-segment-btn selected flex-1">
+              <span class="material-symbols-rounded text-[16px]">check</span>
+              <span>Lean Mass (LBM)</span>
+            </button>
+            <button type="button" id="segModeTotal" onclick="setScoringMode('total')" class="m3-segment-btn flex-1">
+              <span>Total Weight</span>
+            </button>
+          </div>
+          <p class="m3-text-variant mt-1 px-1 text-[11px]">LBM uses Arboleaf BF% to reward fat loss</p>
+        </div>
+
+        <!-- Height -->
+        <div class="sm:col-span-3 md:col-span-3">
+          <div class="m3-field">
+            <input id="heightInput" type="number" step="0.5" value="68" onchange="saveSettingsAndRecalculate()" />
+            <label for="heightInput">Height (inches)</label>
+          </div>
+          <p id="heightDisplayHelper" class="m3-text-variant mt-1 px-1 text-[11px]">5 ft 8 in (173 cm)</p>
+        </div>
+
+        <!-- Age -->
+        <div class="sm:col-span-3 md:col-span-3">
+          <div class="m3-field">
+            <input id="ageInput" type="number" value="45" onchange="saveSettingsAndRecalculate()" />
+            <label for="ageInput">Age (years)</label>
+          </div>
+          <p id="ageMultiplierHelper" class="m3-text-variant mt-1 px-1 text-[11px]">Masters curve: +6.0% boost</p>
+        </div>
+
+        <!-- Fallback Weight -->
+        <div class="sm:col-span-3 md:col-span-3">
+          <div class="m3-field">
+            <input id="fallbackWeightInput" type="number" step="0.1" value="185" onchange="saveSettingsAndRecalculate()" />
+            <label for="fallbackWeightInput">Fallback Weight (<span class="unit-text">lbs</span>)</label>
+          </div>
+          <p class="m3-text-variant mt-1 px-1 text-[11px]">Used if no Hevy scale sync</p>
+        </div>
+
+        <!-- Fallback Body Fat % -->
+        <div class="sm:col-span-3 md:col-span-3">
+          <div class="m3-field">
+            <input id="fallbackBfInput" type="number" step="0.1" value="18.5" onchange="saveSettingsAndRecalculate()" />
+            <label for="fallbackBfInput">Fallback Body Fat (%)</label>
+          </div>
+          <p class="m3-text-variant mt-1 px-1 text-[11px]">Used if BF% isn't in Hevy</p>
+        </div>
+
+        <!-- Optional Gemini API Key -->
+        <div class="md:col-span-8">
+          <div class="m3-field flex items-center">
+            <input id="geminiKeyInput" type="password" placeholder="Optional: Paste Gemini API key for custom generative Q&A..." onchange="saveSettingsAndRecalculate()" />
+            <label for="geminiKeyInput">Optional Gemini API Key (AI Coach Q&A)</label>
+            <button onclick="toggleGeminiVisibility()" type="button" class="m3-state-layer absolute right-2 flex h-8 w-8 items-center justify-center rounded-full" title="Show/Hide Gemini Key">
+              <span id="geminiEyeIcon" class="material-symbols-rounded m3-text-variant text-[18px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Display Units M3 Segmented Button -->
+        <div class="md:col-span-4">
+          <p class="m3-text-variant mb-1.5 text-xs font-medium">Display Weight Units</p>
+          <div class="m3-segmented-group w-full">
+            <button type="button" id="segUnitLbs" onclick="setUnits('lbs')" class="m3-segment-btn selected flex-1">
+              <span class="material-symbols-rounded text-[16px]">check</span>
+              <span>Pounds (LBS)</span>
+            </button>
+            <button type="button" id="segUnitKg" onclick="setUnits('kg')" class="m3-segment-btn flex-1">
+              <span>Kilograms (KG)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Setup Controls: M3 Switches & Save Button -->
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t m3-border-variant pt-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <!-- M3 Switch: Height Lever Adjustment -->
+          <div onclick="toggleHeightLeverSwitch()" class="flex cursor-pointer items-center gap-3">
+            <div id="heightLeverSwitch" class="m3-switch checked" role="switch" aria-checked="true">
+              <div class="m3-switch-thumb">
+                <span class="material-symbols-rounded text-[14px]">check</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-medium">Height / Lever Normalization</p>
+              <p class="m3-text-variant text-[11px]">Adjusts limb moment arms vs. 5'9" baseline</p>
+            </div>
+          </div>
+
+          <!-- M3 Switch: Demo Mode Toggle -->
+          <div onclick="toggleDemoModeSwitch()" class="flex cursor-pointer items-center gap-3">
+            <div id="demoModeSwitch" class="m3-switch checked" role="switch" aria-checked="true">
+              <div class="m3-switch-thumb">
+                <span class="material-symbols-rounded text-[14px]">check</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-medium">Demo Dataset</p>
+              <p class="m3-text-variant text-[11px]">Preview cable/machine/DB routine</p>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="saveAndFetch()" class="m3-btn-filled m3-state-layer flex h-10 items-center gap-2 px-5 text-xs font-medium sm:text-sm">
+          <span class="material-symbols-rounded text-[18px]">cloud_sync</span>
+          <span>Save & Sync Hevy</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hero Summary Grid: Composite Rank + Arboleaf Rolling Biometrics -->
+    <section class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+      <!-- Overall Composite Rank Card -->
+      <div class="m3-surface-container m3-border-variant col-span-2 rounded-3xl border p-4 sm:p-5 lg:col-span-2">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="m3-text-variant text-[11px] font-medium uppercase tracking-wider sm:text-xs">Overall Composite Rank</span>
+              <button onclick="openManageLiftsModal()" id="overallContributingPill" class="m3-state-layer shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+                0 lifts counted
+              </button>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              <span id="overallTierBadge" class="tier-gold shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase sm:text-sm">Gold II</span>
+              <div class="min-w-0">
+                <p id="overallScoreValue" class="tabular-nums text-2xl font-bold sm:text-3xl">54.2 <span class="m3-text-variant font-sans text-xs font-normal">pts</span></p>
+                <p id="overallSubtext" class="m3-text-variant text-xs">Top 38% for age & lean mass</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl sm:h-12 sm:w-12" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+            <span class="material-symbols-rounded icon-filled text-[24px] sm:text-[26px]">military_tech</span>
+          </div>
+        </div>
+
+        <!-- M3 Linear Progress Indicator -->
+        <div class="mt-4 sm:mt-5">
+          <div class="m3-text-variant mb-1.5 flex justify-between text-xs font-medium">
+            <span id="overallCurrentLabel">Gold</span>
+            <span id="overallNextLabel">Next: Platinum (55.0 pts)</span>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full" style="background-color: var(--md-sys-color-surface-container-highest);">
+            <div id="overallProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 62%; background-color: var(--md-sys-color-primary);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-Day Rolling Weight Card -->
+      <div class="m3-surface-container m3-border-variant col-span-1 flex flex-col justify-between rounded-3xl border p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-1">
+          <span class="m3-text-variant truncate text-[11px] font-medium sm:text-xs">7-Day Weight</span>
+          <span class="material-symbols-rounded m3-text-primary shrink-0 text-[18px] sm:text-[20px]">monitor_weight</span>
+        </div>
+        <div class="my-1.5 sm:my-2">
+          <p id="rollingWeightDisplay" class="tabular-nums text-xl font-bold sm:text-2xl">184.2 <span class="m3-text-variant font-sans text-xs font-normal">lbs</span></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1">
+          <span id="weightSourceTag" class="rounded-md px-1.5 py-0.5 text-[10px] font-medium sm:px-2 sm:text-[11px]" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">Arboleaf Sync</span>
+          <span id="weightDeltaDisplay" class="m3-text-variant truncate text-[10px] sm:text-[11px]">Health Connect</span>
+        </div>
+      </div>
+
+      <!-- Rolling Body Fat % & Lean Mass Card -->
+      <div class="m3-surface-container m3-border-variant col-span-1 flex flex-col justify-between rounded-3xl border p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-1">
+          <span class="m3-text-variant truncate text-[11px] font-medium sm:text-xs">Body Fat & LBM</span>
+          <span class="material-symbols-rounded m3-text-primary shrink-0 text-[18px] sm:text-[20px]">body_fat</span>
+        </div>
+        <div class="my-1.5 sm:my-2">
+          <p id="rollingBfDisplay" class="tabular-nums text-xl font-bold sm:text-2xl">17.8<span class="m3-text-variant font-sans text-sm font-medium">%</span></p>
+        </div>
+        <p id="lbmDisplay" class="m3-text-variant truncate text-[11px] sm:text-xs">LBM: <span class="tabular-nums font-bold" style="color: var(--md-sys-color-on-surface);">151.4 lbs</span></p>
+      </div>
+
+      <!-- FFMI & Effective Scoring Weight Card -->
+      <div class="m3-surface-container m3-border-variant col-span-2 flex flex-row items-center justify-between rounded-3xl border p-4 sm:p-5 lg:col-span-1 lg:flex-col lg:items-stretch">
+        <div class="flex items-center gap-2 lg:justify-between">
+          <span class="material-symbols-rounded m3-text-primary text-[20px] lg:order-2">query_stats</span>
+          <span class="m3-text-variant text-xs font-medium lg:order-1">FFMI & Scoring Wt</span>
+        </div>
+        <div class="text-right lg:my-2 lg:text-left">
+          <p id="ffmiDisplay" class="tabular-nums text-xl font-bold sm:text-2xl">22.7 <span class="m3-text-variant font-sans text-xs font-normal">FFMI</span></p>
+          <p id="effectiveWeightDisplay" class="m3-text-variant text-[11px] sm:text-xs">Effective Wt: <span class="tabular-nums font-bold m3-text-primary">178.1 lbs</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Strength & Rank Coach Section (M3 Surface Container Low, 24px radius) -->
+    <section id="aiCoachSection" class="m3-surface-low m3-border-variant rounded-3xl border p-5 sm:p-6">
+      <div class="flex flex-col justify-between gap-4 border-b m3-border-variant pb-4 md:flex-row md:items-center">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+            <span class="material-symbols-rounded icon-filled text-[22px]">psychology</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold sm:text-lg">AI Strength & Rank Coach</h2>
+              <span id="coachEngineBadge" class="rounded-full px-2.5 py-0.5 text-[11px] font-medium" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">Exercise Science Engine</span>
+            </div>
+            <p class="m3-text-variant text-xs">Select your primary training goal to calculate highest-ROI lifts, rep ranges, and rank-up gaps.</p>
+          </div>
+        </div>
+
+        <!-- Evidence-Based Goal Filter Chips -->
+        <div class="flex flex-wrap gap-1.5" id="goalChipGroup">
+          <button type="button" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')" class="m3-filter-chip selected m3-state-layer">
+            <span class="material-symbols-rounded text-[16px]">check</span>
+            <span>Muscle Size</span>
+          </button>
+          <button type="button" data-goal="strength" onclick="setTrainingGoal('strength')" class="m3-filter-chip m3-state-layer">
+            <span>Max Strength</span>
+          </button>
+          <button type="button" data-goal="endurance" onclick="setTrainingGoal('endurance')" class="m3-filter-chip m3-state-layer">
+            <span>Endurance</span>
+          </button>
+          <button type="button" data-goal="recomp" onclick="setTrainingGoal('recomp')" class="m3-filter-chip m3-state-layer">
+            <span>Body Recomp</span>
+          </button>
+          <button type="button" data-goal="longevity" onclick="setTrainingGoal('longevity')" class="m3-filter-chip m3-state-layer">
+            <span>Overall Health</span>
+          </button>
+          <button type="button" data-goal="athletic" onclick="setTrainingGoal('athletic')" class="m3-filter-chip m3-state-layer">
+            <span>Athletic Power</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scientific Protocol Banner -->
+      <div id="goalProtocolBanner" class="m3-surface-container m3-border-variant mt-4 grid grid-cols-2 gap-3 rounded-2xl border p-4 sm:grid-cols-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- 3-Column Coach Insights Grid -->
+      <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <!-- Column 1: Fastest Rank-Up Targets -->
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: var(--md-sys-color-success);">
+              <span class="material-symbols-rounded text-[18px]">trending_up</span>
+              <span>Fastest Rank-Up Targets</span>
+            </span>
+            <span class="m3-text-variant text-[11px]">Next session</span>
+          </div>
+          <div id="coachRankUpList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Column 2: Highest-ROI Lifts for Goal -->
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="m3-text-primary flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
+              <span class="material-symbols-rounded text-[18px]">bolt</span>
+              <span>Highest-ROI Lifts</span>
+            </span>
+            <span id="coachGoalTag" class="m3-text-variant text-[11px]">Hypertrophy</span>
+          </div>
+          <div id="coachRoiList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Column 3: Muscle Balance & Bottlenecks -->
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: var(--md-sys-color-tertiary);">
+              <span class="material-symbols-rounded text-[18px]">balance</span>
+              <span>Balance & Bottlenecks</span>
+            </span>
+            <span class="m3-text-variant text-[11px]">Composite score</span>
+          </div>
+          <div id="coachBalanceList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Coach Q&A Bar -->
+      <div class="m3-surface-container m3-border-variant mt-4 rounded-2xl border p-3.5">
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <input id="coachQuestionInput" type="text" placeholder="Ask Coach (e.g. 'How do I hit Platinum on Chest?' or 'Build a 3-day split for my goal')..." class="m3-surface-high m3-border-variant flex-1 rounded-xl border px-3.5 py-2 text-xs focus:outline-none sm:text-sm" onkeydown="if(event.key==='Enter') handleAskCoach()" />
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="askCoachPreset('Which 3 exercises should I prioritize next workout to boost my Total Rank fastest?')" class="m3-filter-chip m3-state-layer text-xs">
+              <span>Rank Boosters</span>
+            </button>
+            <button onclick="askCoachPreset('Design a 3-day cable, machine, and dumbbell routine optimized for my selected goal.')" class="m3-filter-chip m3-state-layer text-xs">
+              <span>Build 3-Day Split</span>
+            </button>
+            <button id="askCoachBtn" onclick="handleAskCoach()" class="m3-btn-filled m3-state-layer flex h-9 items-center gap-1.5 px-4 text-xs">
+              <span class="material-symbols-rounded text-[16px]">auto_awesome</span>
+              <span>Analyze</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Coach Output Box -->
+        <div id="coachAiResponseBox" class="m3-surface-low m3-border-variant mt-3 hidden rounded-xl border p-3.5 text-xs leading-relaxed"></div>
+
+        <div class="m3-text-variant mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span>Uses built-in exercise science rules automatically, or add a Gemini API key in Setup for custom splits.</span>
+          <span id="geminiStatusPill" class="m3-surface-highest rounded-full px-2.5 py-0.5 font-medium">Built-In Mode</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Filters & M3 Filter Chips -->
+    <section class="m3-surface-low m3-border-variant space-y-3 rounded-3xl border p-4">
+      <!-- Row 1: Muscle Group Filter Chips + Show Hidden Switch -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="muscleTabs">
+          <button data-muscle="All" onclick="setMuscleFilter('All')" class="muscle-tab m3-filter-chip selected m3-state-layer">
+            <span class="material-symbols-rounded text-[16px]">check</span>
+            <span>All Lifts</span>
+          </button>
+          <button data-muscle="Chest" onclick="setMuscleFilter('Chest')" class="muscle-tab m3-filter-chip m3-state-layer"><span>Chest</span></button>
+          <button data-muscle="Back" onclick="setMuscleFilter('Back')" class="muscle-tab m3-filter-chip m3-state-layer"><span>Back</span></button>
+          <button data-muscle="Shoulders" onclick="setMuscleFilter('Shoulders')" class="muscle-tab m3-filter-chip m3-state-layer"><span>Shoulders</span></button>
+          <button data-muscle="Arms" onclick="setMuscleFilter('Arms')" class="muscle-tab m3-filter-chip m3-state-layer"><span>Arms</span></button>
+          <button data-muscle="Legs" onclick="setMuscleFilter('Legs')" class="muscle-tab m3-filter-chip m3-state-layer"><span>Legs</span></button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div onclick="toggleShowHidden()" class="flex cursor-pointer items-center gap-2">
+            <div id="showHiddenSwitch" class="m3-switch" role="switch" aria-checked="false">
+              <div class="m3-switch-thumb"></div>
+            </div>
+            <span id="showHiddenLabel" class="m3-text-variant text-xs font-medium">Show Hidden (0)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Equipment Filter Chips & Sort Selector -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t m3-border-variant pt-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="equipmentChipGroup">
+          <button type="button" data-equip="All" onclick="setEquipmentFilter('All')" class="equip-chip m3-filter-chip selected m3-state-layer">
+            <span class="material-symbols-rounded text-[16px]">check</span>
+            <span>All Equipment</span>
+          </button>
+          <button type="button" data-equip="Dumbbell" onclick="setEquipmentFilter('Dumbbell')" class="equip-chip m3-filter-chip m3-state-layer"><span>Dumbbells</span></button>
+          <button type="button" data-equip="Cable" onclick="setEquipmentFilter('Cable')" class="equip-chip m3-filter-chip m3-state-layer"><span>Cables</span></button>
+          <button type="button" data-equip="Machine" onclick="setEquipmentFilter('Machine')" class="equip-chip m3-filter-chip m3-state-layer"><span>Machines</span></button>
+          <button type="button" data-equip="Barbell" onclick="setEquipmentFilter('Barbell')" class="equip-chip m3-filter-chip m3-state-layer"><span>Barbell / Smith</span></button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded m3-text-variant text-[18px]">sort</span>
+          <select id="sortFilter" onchange="renderDashboard()" class="m3-surface-container m3-border-variant rounded-xl border px-3 py-1.5 text-xs font-medium focus:outline-none">
+            <option value="rankDesc">Highest Rank First</option>
+            <option value="closestNext">Closest to Next Tier</option>
+            <option value="recent">Most Recently Trained</option>
+            <option value="e1rmDesc">Heaviest e1RM</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Muscle Group Breakdown Strip -->
+    <section id="muscleSummaryStrip" class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- Lift Cards Grid -->
+    <section id="liftsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="m3-surface-low m3-border-variant hidden rounded-3xl border border-dashed p-10 text-center">
+      <span class="material-symbols-rounded m3-text-variant text-[36px]">filter_alt_off</span>
+      <p class="mt-2 text-base font-bold">No matching lifts visible on dashboard</p>
+      <p class="m3-text-variant mt-1 text-xs">Adjust your filter chips above, toggle "Show Hidden", or open "Manage Lifts" to restore hidden exercises.</p>
+    </div>
+
+    <!-- Footer Calibration & Research Sources -->
+    <footer class="m3-surface-low m3-border-variant rounded-2xl border p-4 text-xs">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+        <p class="m3-text-variant"><strong style="color: var(--md-sys-color-on-surface);">Gym Pulley & Rank Tip:</strong> Toggle the <strong style="color: var(--md-sys-color-on-surface);">In Total Rank</strong> switch on any card or inside <strong style="color: var(--md-sys-color-on-surface);">Manage Lifts</strong> to control which exercises contribute to your composite score.</p>
+        <div class="flex shrink-0 items-center gap-2">
+          <button onclick="openResearchModal()" class="m3-btn-text m3-state-layer px-2.5 py-1 text-[11px]">Data & Research Sources</button>
+          <button onclick="openInstallHelpModal()" class="m3-btn-text m3-state-layer px-2.5 py-1 text-[11px]">Install Guide</button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- M3 Dialog: Data & Scientific Research Sources -->
+  <div id="researchModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
+    <div class="m3-surface-high m3-border-variant flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border shadow-2xl">
+      <div class="flex items-center justify-between border-b m3-border-variant px-6 py-4">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+            <span class="material-symbols-rounded text-[22px]">science</span>
+          </div>
+          <div>
+            <h2 class="text-base font-bold sm:text-lg">Ranking Methodology & Data Sources</h2>
+            <p class="m3-text-variant text-xs">Peer-reviewed equations and population strength standards behind IronRank</p>
+          </div>
+        </div>
+        <button onclick="closeResearchModal()" class="m3-state-layer flex h-9 w-9 items-center justify-center rounded-full" aria-label="Close research modal">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 space-y-3 overflow-y-auto px-6 py-4 text-xs leading-relaxed">
+        <!-- Source 1: Epley 1RM -->
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold" style="color: var(--md-sys-color-on-surface);">1. Epley One-Rep Max (e1RM) Equation (1985)</span>
+            <span class="rounded-md px-2 py-0.5 text-[10px] font-medium" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">1RM Estimation</span>
+          </div>
+          <p class="m3-text-variant mt-1.5">Converts multi-rep working sets (filtering out warmups) into an estimated single-rep maximum via <code class="font-mono">Weight &times; (1 + Reps / 30)</code>, capped at 12–15 reps to prevent high-rep endurance inflation.</p>
+          <a href="https://en.wikipedia.org/wiki/One-repetition_maximum#Epley_formula" target="_blank" rel="noopener noreferrer" class="m3-text-primary mt-2 inline-flex items-center gap-1 font-medium hover:underline">
+            <span>Reference: Epley 1RM Formulation Overview</span>
+            <span class="material-symbols-rounded text-[14px]">open_in_new</span>
+          </a>
+        </div>
+
+        <!-- Source 2: Strength Level Standards -->
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold" style="color: var(--md-sys-color-on-surface);">2. Crowd-Sourced Dumbbell, Cable & Machine Standards</span>
+            <span class="rounded-md px-2 py-0.5 text-[10px] font-medium" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">195M+ Lifts</span>
+          </div>
+          <p class="m3-text-variant mt-1.5">Exercise-specific bodyweight strength ratios across commercial gym movements (Incline DB Press, Lat Pulldown, Seated Cable Row, Leg Press, Pec Deck, Rope Pushdown) are calibrated against large-scale lifter distributions from Strength Level and Liftoff's 9-tier progression model.</p>
+          <a href="https://strengthlevel.com/strength-standards" target="_blank" rel="noopener noreferrer" class="m3-text-primary mt-2 inline-flex items-center gap-1 font-medium hover:underline">
+            <span>Data Source: Strength Level Population Standards</span>
+            <span class="material-symbols-rounded text-[14px]">open_in_new</span>
+          </a>
+        </div>
+
+        <!-- Source 3: IPF Goodlift / DOTS & Masters Age Coefficients -->
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold" style="color: var(--md-sys-color-on-surface);">3. IPF Goodlift / DOTS & Masters Age Coefficients</span>
+            <span class="rounded-md px-2 py-0.5 text-[10px] font-medium" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">Age & Frame Scaling</span>
+          </div>
+          <p class="m3-text-variant mt-1.5">Relative strength normalization and Masters age multipliers (age 40+) are modeled after International Powerlifting Federation (IPF) statistical scaling and McCulloch/Reshel age-adjustment curves to normalize performance fairly against 23–39 peak-age lifters.</p>
+          <a href="https://www.powerlifting.sport/rules/codes/info/ipf-formula" target="_blank" rel="noopener noreferrer" class="m3-text-primary mt-2 inline-flex items-center gap-1 font-medium hover:underline">
+            <span>Reference: IPF Goodlift Formula Documentation</span>
+            <span class="material-symbols-rounded text-[14px]">open_in_new</span>
+          </a>
+        </div>
+
+        <!-- Source 4: Kouri et al. (1995) FFMI & Lean Body Mass -->
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold" style="color: var(--md-sys-color-on-surface);">4. Fat-Free Mass Index (FFMI) & Lean Mass Normalization</span>
+            <span class="rounded-md px-2 py-0.5 text-[10px] font-medium" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">Kouri et al., 1995</span>
+          </div>
+          <p class="m3-text-variant mt-1.5">Uses your 7-day rolling weight and body fat percentage from Arboleaf/Hevy to compute Lean Body Mass (<code class="font-mono">Weight &times; (1 - BF%)</code>) and FFMI (<code class="font-mono">LBM_kg / Height_m&sup2;</code>), based on Kouri et al. (<em>Clinical Journal of Sport Medicine</em>, 1995).</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/7496846/" target="_blank" rel="noopener noreferrer" class="m3-text-primary mt-2 inline-flex items-center gap-1 font-medium hover:underline">
+            <span>PubMed: Kouri et al. (1995) Fat-Free Mass Index Study</span>
+            <span class="material-symbols-rounded text-[14px]">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 border-t m3-border-variant px-6 py-3">
+        <button onclick="closeResearchModal()" class="m3-btn-filled m3-state-layer h-9 px-5 text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Dialog: Add to Home Screen / Desktop Icon Guide (Strictly Hidden Until Clicked) -->
+  <div id="installHelpModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
+    <div class="m3-surface-high m3-border-variant flex max-h-[88vh] w-full max-w-md flex-col overflow-hidden rounded-[28px] border shadow-2xl">
+      <div class="flex items-center justify-between border-b m3-border-variant px-6 py-4">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl shadow-sm">
+            <img id="installModalIconPreview" alt="IronRank Geometric Barbell Shield Icon" class="h-full w-full object-cover" />
+          </div>
+          <div>
+            <h2 class="text-base font-bold">Save IronRank as an App</h2>
+            <p class="m3-text-variant text-xs">Custom Geometric Barbell Shield Icon</p>
+          </div>
+        </div>
+        <button onclick="closeInstallHelpModal()" class="m3-state-layer flex h-9 w-9 items-center justify-center rounded-full" aria-label="Close install guide">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 space-y-3 overflow-y-auto px-6 py-4 text-xs leading-relaxed">
+        <div id="localProtocolNotice" class="hidden rounded-2xl border p-3.5" style="background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); border-color: var(--md-sys-color-error);">
+          <div class="flex items-center gap-2 font-bold">
+            <span class="material-symbols-rounded text-[18px]">info</span>
+            <span>Opened from Local Storage (content:// or file://)</span>
+          </div>
+          <p class="mt-1 leading-snug">Android Chrome blocks custom PWA icons for local files opened from Downloads. Open your GitHub Pages <code class="font-mono">https://</code> URL in Chrome to install with the custom icon.</p>
+        </div>
+
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-3.5">
+          <div class="flex items-center gap-2 font-bold">
+            <span class="material-symbols-rounded m3-text-primary text-[18px]">android</span>
+            <span>Google Pixel / Android (Chrome)</span>
+          </div>
+          <p class="m3-text-variant mt-1">Open your GitHub Pages <code class="font-mono">https://</code> URL in Chrome on your Pixel, tap the <strong style="color: var(--md-sys-color-on-surface);">three-dot menu (&vellip;)</strong> in the top-right corner, and tap <strong style="color: var(--md-sys-color-on-surface);">Add to Home screen &rarr; Install</strong>. It installs with the Geometric Barbell Shield icon and opens full-screen without an address bar.</p>
+        </div>
+
+        <div class="m3-surface-container m3-border-variant rounded-2xl border p-3.5">
+          <div class="flex items-center gap-2 font-bold">
+            <span class="material-symbols-rounded m3-text-primary text-[18px]">laptop_mac</span>
+            <span>MacBook (Chrome / Edge / Safari)</span>
+          </div>
+          <p class="m3-text-variant mt-1">Open the same <code class="font-mono">https://</code> URL on your MacBook and click the <strong style="color: var(--md-sys-color-on-surface);">Install icon</strong> in the right side of the address bar to pin IronRank directly to your Dock.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 border-t m3-border-variant px-6 py-3">
+        <button onclick="closeInstallHelpModal()" class="m3-btn-filled m3-state-layer h-9 px-5 text-xs">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Dialog: Manage Lifts & Total Rank Inclusion -->
+  <div id="manageLiftsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
+    <div class="m3-surface-high m3-border-variant flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border shadow-2xl">
+      <!-- Dialog Header -->
+      <div class="flex items-center justify-between border-b m3-border-variant px-6 py-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-rounded m3-text-primary text-[24px]">checklist</span>
+          <div>
+            <h2 class="text-base font-bold sm:text-lg">Manage Lifts & Composite Rank</h2>
+            <p class="m3-text-variant text-xs">Control dashboard visibility and which lifts count toward your Overall Rank.</p>
+          </div>
+        </div>
+        <button onclick="closeManageLiftsModal()" class="m3-state-layer flex h-9 w-9 items-center justify-center rounded-full" aria-label="Close dialog">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Search, Filters & Bulk Presets -->
+      <div class="m3-surface-container space-y-3 border-b m3-border-variant px-6 py-4">
+        <div class="flex flex-col gap-2.5 sm:flex-row">
+          <div class="m3-field m3-field-high flex-1">
+            <input id="modalSearchInput" type="text" oninput="renderManageLiftsList()" placeholder="Search exercises..." />
+            <label for="modalSearchInput" style="background-color: var(--md-sys-color-surface-container);">Search Exercise</label>
+          </div>
+          <select id="modalStatusFilter" onchange="renderManageLiftsList()" class="m3-surface-high m3-border-variant rounded-xl border px-3 py-2 text-xs font-medium">
+            <option value="all">All Synced Lifts</option>
+            <option value="ranked">Included in Total Rank</option>
+            <option value="unranked">Excluded from Total Rank</option>
+            <option value="hidden">Hidden from Dashboard</option>
+          </select>
+          <select id="modalMuscleFilter" onchange="renderManageLiftsList()" class="m3-surface-high m3-border-variant rounded-xl border px-3 py-2 text-xs font-medium">
+            <option value="All">All Muscles</option>
+            <option value="Chest">Chest</option>
+            <option value="Back">Back</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Arms">Arms</option>
+            <option value="Legs">Legs</option>
+          </select>
+        </div>
+
+        <!-- Bulk Presets -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="applyBulkPreset('includeAllVisible')" class="m3-filter-chip m3-state-layer text-xs">
+              <span class="material-symbols-rounded text-[15px]">done_all</span>
+              <span>Include All Visible</span>
+            </button>
+            <button onclick="applyBulkPreset('top6Main')" class="m3-filter-chip m3-state-layer text-xs">
+              <span class="material-symbols-rounded text-[15px]">star</span>
+              <span>Top 6 Main Lifts Only</span>
+            </button>
+            <button onclick="applyBulkPreset('showAll')" class="m3-filter-chip m3-state-layer text-xs">
+              <span class="material-symbols-rounded text-[15px]">visibility</span>
+              <span>Unhide All</span>
+            </button>
+          </div>
+          <span id="modalSummaryCount" class="m3-text-variant text-xs font-medium">0 active in rank</span>
+        </div>
+      </div>
+
+      <!-- Scrollable Exercise List -->
+      <div id="manageLiftsList" class="flex-1 space-y-2.5 overflow-y-auto px-6 py-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Add Custom Exercise Quick Bar -->
+      <div class="m3-surface-container border-t m3-border-variant px-6 py-4">
+        <p class="m3-text-variant mb-2.5 text-[11px] font-bold uppercase tracking-wider">Add Custom Exercise Manually</p>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-12">
+          <input id="customExTitle" type="text" placeholder="Exercise name (e.g. Cable Fly)" class="m3-surface-high m3-border-variant rounded-xl border px-3 py-2 text-xs sm:col-span-4" />
+          <select id="customExMuscle" class="m3-surface-high m3-border-variant rounded-xl border px-2.5 py-2 text-xs sm:col-span-2">
+            <option value="Chest">Chest</option>
+            <option value="Back">Back</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Arms">Arms</option>
+            <option value="Legs">Legs</option>
+          </select>
+          <select id="customExEquip" class="m3-surface-high m3-border-variant rounded-xl border px-2.5 py-2 text-xs sm:col-span-2">
+            <option value="Machine">Machine</option>
+            <option value="Cable">Cable</option>
+            <option value="Dumbbell">Dumbbell</option>
+            <option value="Barbell">Barbell</option>
+          </select>
+          <input id="customExWeight" type="number" step="0.5" placeholder="Wt" class="m3-surface-high m3-border-variant rounded-xl border px-2.5 py-2 text-xs sm:col-span-1" />
+          <input id="customExReps" type="number" placeholder="Reps" class="m3-surface-high m3-border-variant rounded-xl border px-2.5 py-2 text-xs sm:col-span-1" />
+          <button onclick="addCustomExercise()" class="m3-btn-filled m3-state-layer flex h-9 items-center justify-center gap-1 text-xs sm:col-span-2">
+            <span class="material-symbols-rounded text-[16px]">add</span>
+            <span>Add</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dialog Action Bar -->
+      <div class="flex justify-end gap-2 border-t m3-border-variant px-6 py-3">
+        <button onclick="closeManageLiftsModal()" class="m3-btn-filled m3-state-layer h-9 px-5 text-xs">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Floating Snackbar -->
+  <div id="m3Snackbar" class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 translate-y-24 items-center justify-between gap-3 rounded-xl px-4 py-3 text-xs font-medium opacity-0 shadow-xl transition-all duration-300 sm:text-sm" style="background-color: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface);">
+    <div id="snackbarText" class="flex-1 leading-snug">Notification</div>
+    <button onclick="hideSnackbar()" class="pointer-events-auto shrink-0 font-bold uppercase tracking-wide" style="color: var(--md-sys-color-inverse-primary);">
+      Dismiss
+    </button>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * IRONRANK ENGINE — STATE, NORMS DICTIONARY, HEVY API & SCORING ALGORITHMS
+     * ============================================================================
+     */
+
+    const KG_TO_LBS = 2.20462262;
+    const IN_TO_M = 0.0254;
+
+    // 7-Tier Rank Definitions (Score 0 - 100+ scale)
+    const TIERS = [
+      { name: 'Bronze',   minScore: 0,  css: 'tier-bronze',   icon: 'shield' },
+      { name: 'Silver',   minScore: 20, css: 'tier-silver',   icon: 'verified' },
+      { name: 'Gold',     minScore: 38, css: 'tier-gold',     icon: 'workspace_premium' },
+      { name: 'Platinum', minScore: 55, css: 'tier-platinum', icon: 'diamond' },
+      { name: 'Diamond',  minScore: 72, css: 'tier-diamond',  icon: 'auto_awesome' },
+      { name: 'Titan',    minScore: 86, css: 'tier-titan',    icon: 'bolt' },
+      { name: 'Olympian', minScore: 96, css: 'tier-olympian', icon: 'crown' }
+    ];
+
+    /**
+     * Calibrated Strength Norms Dictionary
+     * Each entry defines bodyweight-adjusted e1RM ratios for [Bronze, Silver, Gold, Platinum, Diamond, Titan, Olympian]
+     */
+    const EXERCISE_NORMS = [
+      // CHEST
+      { keywords: ['incline dumbbell bench', 'incline db bench', 'incline dumbbell press'], muscle: 'Chest', equipment: 'Dumbbell', defaultDbPerHand: true, ratios: [0.35, 0.55, 0.75, 0.95, 1.15, 1.35, 1.55] },
+      { keywords: ['dumbbell bench press', 'db bench press', 'flat dumbbell press'], muscle: 'Chest', equipment: 'Dumbbell', defaultDbPerHand: true, ratios: [0.40, 0.65, 0.85, 1.10, 1.35, 1.55, 1.80] },
+      { keywords: ['chest press', 'seated chest press', 'machine chest press', 'converging chest press'], muscle: 'Chest', equipment: 'Machine', ratios: [0.45, 0.70, 0.95, 1.20, 1.45, 1.70, 1.95] },
+      { keywords: ['incline chest press', 'incline machine press', 'smith machine incline'], muscle: 'Chest', equipment: 'Machine', ratios: [0.40, 0.62, 0.85, 1.08, 1.30, 1.52, 1.75] },
+      { keywords: ['pec deck', 'butterfly', 'machine fly', 'chest fly', 'cable fly', 'cable crossover'], muscle: 'Chest', equipment: 'Machine', ratios: [0.25, 0.42, 0.60, 0.78, 0.98, 1.18, 1.38] },
+      { keywords: ['bench press', 'barbell bench', 'smith machine bench'], muscle: 'Chest', equipment: 'Barbell', ratios: [0.50, 0.75, 1.00, 1.25, 1.50, 1.75, 2.00] },
+
+      // BACK
+      { keywords: ['lat pulldown', 'wide grip lat pulldown', 'cable pulldown', 'neutral grip pulldown'], muscle: 'Back', equipment: 'Cable', ratios: [0.45, 0.65, 0.85, 1.05, 1.25, 1.45, 1.68] },
+      { keywords: ['seated cable row', 'seated row', 'cable row', 'low row'], muscle: 'Back', equipment: 'Cable', ratios: [0.45, 0.68, 0.90, 1.12, 1.35, 1.58, 1.80] },
+      { keywords: ['machine row', 'iso-lateral row', 'chest supported row', 't-bar row'], muscle: 'Back', equipment: 'Machine', ratios: [0.50, 0.75, 1.00, 1.25, 1.50, 1.75, 2.00] },
+      { keywords: ['dumbbell row', 'one arm dumbbell row', 'single arm dumbbell row', 'db row'], muscle: 'Back', equipment: 'Dumbbell', defaultDbPerHand: false, ratios: [0.25, 0.38, 0.52, 0.66, 0.80, 0.95, 1.10] },
+      { keywords: ['straight arm pulldown', 'cable pullover', 'rope pullover'], muscle: 'Back', equipment: 'Cable', ratios: [0.20, 0.32, 0.45, 0.58, 0.72, 0.86, 1.00] },
+      { keywords: ['back extension', 'hyperextension', 'rear delt'], muscle: 'Back', equipment: 'Machine', ratios: [0.25, 0.40, 0.55, 0.72, 0.90, 1.08, 1.25] },
+
+      // SHOULDERS
+      { keywords: ['dumbbell shoulder press', 'seated dumbbell shoulder press', 'db shoulder press', 'arnold press'], muscle: 'Shoulders', equipment: 'Dumbbell', defaultDbPerHand: true, ratios: [0.28, 0.44, 0.60, 0.76, 0.92, 1.08, 1.25] },
+      { keywords: ['shoulder press machine', 'machine shoulder press', 'overhead press machine', 'smith machine shoulder'], muscle: 'Shoulders', equipment: 'Machine', ratios: [0.32, 0.50, 0.68, 0.86, 1.05, 1.24, 1.42] },
+      { keywords: ['lateral raise machine', 'machine lateral raise'], muscle: 'Shoulders', equipment: 'Machine', ratios: [0.15, 0.26, 0.38, 0.50, 0.62, 0.75, 0.88] },
+      { keywords: ['dumbbell lateral raise', 'db lateral raise', 'side lateral raise'], muscle: 'Shoulders', equipment: 'Dumbbell', defaultDbPerHand: true, ratios: [0.12, 0.20, 0.28, 0.36, 0.45, 0.54, 0.64] },
+      { keywords: ['cable lateral raise', 'single arm cable lateral'], muscle: 'Shoulders', equipment: 'Cable', ratios: [0.06, 0.11, 0.16, 0.21, 0.27, 0.33, 0.40] },
+      { keywords: ['face pull', 'cable face pull', 'reverse pec deck', 'rear delt fly'], muscle: 'Shoulders', equipment: 'Cable', ratios: [0.18, 0.30, 0.42, 0.55, 0.68, 0.82, 0.96] },
+      { keywords: ['overhead press', 'military press', 'barbell shoulder press'], muscle: 'Shoulders', equipment: 'Barbell', ratios: [0.35, 0.52, 0.68, 0.85, 1.02, 1.18, 1.35] },
+
+      // ARMS
+      { keywords: ['tricep pushdown', 'triceps pushdown', 'rope pushdown', 'cable pushdown', 'tricep pressdown'], muscle: 'Arms', equipment: 'Cable', ratios: [0.22, 0.35, 0.48, 0.62, 0.76, 0.90, 1.05] },
+      { keywords: ['overhead tricep extension', 'cable overhead tricep', 'rope overhead extension'], muscle: 'Arms', equipment: 'Cable', ratios: [0.18, 0.30, 0.42, 0.54, 0.66, 0.78, 0.92] },
+      { keywords: ['tricep dip', 'assisted dip', 'dip machine', 'seated dip'], muscle: 'Arms', equipment: 'Machine', ratios: [0.45, 0.68, 0.90, 1.12, 1.35, 1.58, 1.80] },
+      { keywords: ['cable curl', 'rope hammer curl', 'bicep cable curl', 'ez bar cable curl'], muscle: 'Arms', equipment: 'Cable', ratios: [0.20, 0.32, 0.44, 0.56, 0.68, 0.80, 0.94] },
+      { keywords: ['dumbbell curl', 'bicep curl', 'hammer curl', 'incline dumbbell curl', 'concentration curl'], muscle: 'Arms', equipment: 'Dumbbell', defaultDbPerHand: true, ratios: [0.20, 0.32, 0.44, 0.56, 0.68, 0.80, 0.94] },
+      { keywords: ['preacher curl', 'machine bicep curl', 'bicep curl machine'], muscle: 'Arms', equipment: 'Machine', ratios: [0.22, 0.35, 0.48, 0.62, 0.76, 0.90, 1.05] },
+
+      // LEGS
+      { keywords: ['leg press', '45 degree leg press', 'horizontal leg press', 'seated leg press'], muscle: 'Legs', equipment: 'Machine', ratios: [1.10, 1.65, 2.20, 2.75, 3.30, 3.85, 4.40] },
+      { keywords: ['hack squat', 'v-squat', 'pendulum squat', 'smith machine squat'], muscle: 'Legs', equipment: 'Machine', ratios: [0.75, 1.15, 1.55, 1.95, 2.35, 2.75, 3.15] },
+      { keywords: ['leg extension', 'quad extension'], muscle: 'Legs', equipment: 'Machine', ratios: [0.45, 0.70, 0.95, 1.20, 1.45, 1.70, 1.95] },
+      { keywords: ['seated leg curl', 'lying leg curl', 'hamstring curl', 'leg curl'], muscle: 'Legs', equipment: 'Machine', ratios: [0.35, 0.55, 0.75, 0.95, 1.15, 1.35, 1.55] },
+      { keywords: ['goblet squat', 'dumbbell squat', 'bulgarian split squat', 'dumbbell lunge'], muscle: 'Legs', equipment: 'Dumbbell', defaultDbPerHand: false, ratios: [0.30, 0.48, 0.66, 0.85, 1.05, 1.25, 1.45] },
+      { keywords: ['romanian deadlift', 'rdl', 'dumbbell rdl', 'stiff leg deadlift'], muscle: 'Legs', equipment: 'Dumbbell', defaultDbPerHand: true, ratios: [0.55, 0.85, 1.15, 1.45, 1.75, 2.05, 2.35] },
+      { keywords: ['calf raise', 'standing calf raise', 'seated calf raise', 'calf press'], muscle: 'Legs', equipment: 'Machine', ratios: [0.60, 0.95, 1.30, 1.65, 2.00, 2.35, 2.70] },
+      { keywords: ['hip thrust', 'glute drive', 'glute bridge', 'abductor', 'adductor'], muscle: 'Legs', equipment: 'Machine', ratios: [0.65, 1.05, 1.45, 1.85, 2.25, 2.65, 3.05] },
+      { keywords: ['squat', 'barbell squat', 'deadlift'], muscle: 'Legs', equipment: 'Barbell', ratios: [0.85, 1.25, 1.65, 2.05, 2.45, 2.85, 3.25] }
+    ];
+
+    // Evidence-Based Training Goal Protocols
+    const GOAL_PROTOCOLS = {
+      hypertrophy: {
+        label: 'Muscle Size (Hypertrophy)',
+        shortTag: 'Hypertrophy',
+        repRange: '8 - 15 reps',
+        restPeriod: '90 - 150 sec',
+        intensityRir: '1 - 2 RIR (Near Failure)',
+        principle: 'Maximizes mechanical tension and metabolic stress across full lengthened ranges with high stimulus-to-fatigue cables and dumbbells.',
+        preferEquip: ['Dumbbell', 'Cable', 'Machine'],
+        bonusKeywords: ['incline', 'pulldown', 'row', 'lateral', 'press', 'curl', 'pushdown', 'leg press', 'leg curl', 'pec deck']
+      },
+      strength: {
+        label: 'Max Strength',
+        shortTag: 'Max Strength',
+        repRange: '4 - 6 reps',
+        restPeriod: '3 - 4 min',
+        intensityRir: '2 - 3 RIR (High Force)',
+        principle: 'Prioritizes high-threshold motor unit recruitment and progressive overload on heavy multi-joint compounds.',
+        preferEquip: ['Barbell', 'Machine', 'Dumbbell'],
+        bonusKeywords: ['press', 'row', 'pulldown', 'leg press', 'squat', 'deadlift', 'rdl']
+      },
+      endurance: {
+        label: 'Muscular Endurance',
+        shortTag: 'Endurance',
+        repRange: '15 - 25+ reps',
+        restPeriod: '45 - 75 sec',
+        intensityRir: '2 - 3 RIR (Sustained TUT)',
+        principle: 'Builds mitochondrial density, capillarization, and fatigue resistance using continuous-tension cables and machines.',
+        preferEquip: ['Cable', 'Machine', 'Dumbbell'],
+        bonusKeywords: ['cable', 'row', 'pulldown', 'pushdown', 'lateral', 'leg press', 'leg extension', 'curl']
+      },
+      recomp: {
+        label: 'Body Recomposition',
+        shortTag: 'Recomp (LBM)',
+        repRange: '6 - 12 reps',
+        restPeriod: '90 - 120 sec',
+        intensityRir: '1 - 2 RIR (Muscle Retention)',
+        principle: 'Preserves lean contractile mass in a calorie deficit while maximizing systemic energy expenditure via large multi-joint lifts.',
+        preferEquip: ['Machine', 'Dumbbell', 'Cable'],
+        bonusKeywords: ['leg press', 'row', 'pulldown', 'chest press', 'incline', 'shoulder press', 'rdl']
+      },
+      longevity: {
+        label: 'Joint Longevity & Health',
+        shortTag: 'Joint Longevity',
+        repRange: '10 - 15 reps (3s eccentric)',
+        restPeriod: '90 - 120 sec',
+        intensityRir: '2 - 3 RIR (Controlled)',
+        principle: 'Favors smooth cam/cable resistance profiles, balanced 1:1 push-to-pull volume, and joint-friendly paths with zero axial shear.',
+        preferEquip: ['Cable', 'Machine', 'Dumbbell'],
+        bonusKeywords: ['cable', 'row', 'face pull', 'pulldown', 'chest press', 'leg curl', 'leg extension', 'lateral']
+      },
+      athletic: {
+        label: 'Athletic Power & Explosiveness',
+        shortTag: 'Athletic Power',
+        repRange: '5 - 8 reps (Fast Concentric)',
+        restPeriod: '2 - 3 min',
+        intensityRir: '2 - 3 RIR (Peak Velocity)',
+        principle: 'Trains rate of force development, unilateral core anti-rotation, and posterior-chain power.',
+        preferEquip: ['Dumbbell', 'Cable', 'Barbell'],
+        bonusKeywords: ['one arm', 'single arm', 'dumbbell', 'rdl', 'split squat', 'row', 'press', 'pulldown']
+      }
+    };
+
+    // Application State
+    let appState = {
+      theme: 'dark',
+      apiKey: '',
+      geminiKey: '',
+      trainingGoal: 'hypertrophy',
+      workoutLimit: 50,
+      scoringMode: 'lbm', // 'lbm' or 'total'
+      unit: 'lbs', // 'lbs' or 'kg'
+      heightInches: 68,
+      age: 45,
+      fallbackWeightLbs: 185,
+      fallbackBf: 18.5,
+      useHeightLever: true,
+      selectedMuscle: 'All',
+      selectedEquipment: 'All',
+      showHidden: false,
+      isDemoMode: true,
+      workouts: [],
+      customExercises: [],
+      bodyMeasurements: [],
+      calibrations: {}
+    };
+
+    let snackbarTimeout = null;
+    let deferredInstallPrompt = null;
+
+    /**
+     * ============================================================================
+     * OPTION 1 ICON GENERATOR (GEOMETRIC BARBELL SHIELD) & INLINE PWA MANIFEST
+     * ============================================================================
+     */
+    function getOption1ShieldSvg(size = 512) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#232933"/>
+            <stop offset="100%" stop-color="#12151B"/>
+          </linearGradient>
+          <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#1D4ED8"/>
+          </linearGradient>
+          <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#7DD3FC"/>
+            <stop offset="100%" stop-color="#0284C7"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+        <rect x="16" y="16" width="480" height="480" rx="100" fill="none" stroke="#475569" stroke-width="6"/>
+        <rect x="34" y="34" width="444" height="444" rx="88" fill="none" stroke="#334155" stroke-width="3"/>
+        <path d="M256 76 L396 136 L396 204 L368 204 L368 154 L256 106 L144 154 L144 204 L116 204 L116 136 Z" fill="url(#blueGrad)"/>
+        <path d="M256 132 L344 170 L344 202 L256 164 L168 202 L168 170 Z" fill="url(#cyanGrad)"/>
+        <path d="M256 184 L322 212 L322 238 L256 210 L190 238 L190 212 Z" fill="#38BDF8"/>
+        <path d="M138 302 L166 302 L166 334 L256 382 L346 334 L346 302 L374 302 L374 350 L256 414 L138 350 Z" fill="url(#blueGrad)"/>
+        <path d="M174 302 L202 302 L202 318 L256 346 L310 318 L310 302 L338 302 L338 334 L256 376 L174 334 Z" fill="url(#cyanGrad)"/>
+        <rect x="64" y="246" width="384" height="24" rx="8" fill="url(#cyanGrad)"/>
+        <rect x="92" y="214" width="26" height="88" rx="9" fill="url(#blueGrad)" stroke="#7DD3FC" stroke-width="2"/>
+        <rect x="126" y="194" width="34" height="128" rx="11" fill="url(#cyanGrad)" stroke="#BAE6FD" stroke-width="2"/>
+        <rect x="394" y="214" width="26" height="88" rx="9" fill="url(#blueGrad)" stroke="#7DD3FC" stroke-width="2"/>
+        <rect x="352" y="194" width="34" height="128" rx="11" fill="url(#cyanGrad)" stroke="#BAE6FD" stroke-width="2"/>
+        <rect x="176" y="245" width="160" height="26" rx="6" fill="#0F172A"/>
+        <rect x="180" y="248" width="152" height="20" rx="5" fill="url(#cyanGrad)"/>
+      </svg>`;
+    }
+
+    function renderSvgToPngDataUrl(svgString, size) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve('');
+        };
+        img.src = url;
+      });
+    }
+
+    async function initPwaIconsAndManifest() {
+      try {
+        const svgMarkup = getOption1ShieldSvg(512);
+        const [png180, png192, png512] = await Promise.all([
+          renderSvgToPngDataUrl(svgMarkup, 180),
+          renderSvgToPngDataUrl(svgMarkup, 192),
+          renderSvgToPngDataUrl(svgMarkup, 512)
+        ]);
+
+        if (png180) {
+          const appleLink = document.getElementById('appleTouchIcon');
+          if (appleLink) appleLink.href = png180;
+          const modalPreview = document.getElementById('installModalIconPreview');
+          if (modalPreview) modalPreview.src = png180;
+        }
+
+        const icons = [];
+        if (png192) icons.push({ src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' });
+        if (png512) icons.push({ src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
+
+        const manifestObj = {
+          name: 'IronRank Strength & Body Comp Ranker',
+          short_name: 'IronRank',
+          description: 'Hevy Pro and Arboleaf lean-mass strength ranker with evidence-based AI coaching.',
+          start_url: window.location.href.split('#')[0],
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#111318',
+          theme_color: '#111318',
+          icons
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('pwaManifestLink');
+        if (manifestLink) manifestLink.href = manifestUrl;
+      } catch (e) {
+        console.warn('PWA icon/manifest setup note:', e);
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      const label = document.getElementById('installAppBtnLabel');
+      if (btn) {
+        btn.classList.remove('m3-btn-outlined');
+        btn.classList.add('m3-btn-tonal');
+      }
+      if (label) label.textContent = 'Install Now';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showSnackbar('IronRank installed with the Geometric Barbell Shield icon.');
+    });
+
+    async function handleInstallAppClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          deferredInstallPrompt = null;
+        }
+      } else {
+        openInstallHelpModal();
+      }
+    }
+
+    function openInstallHelpModal() {
+      const noticeEl = document.getElementById('localProtocolNotice');
+      const isLocalFile = window.location.protocol === 'content:' || window.location.protocol === 'file:';
+      if (noticeEl) {
+        if (isLocalFile) {
+          noticeEl.classList.remove('hidden');
+        } else {
+          noticeEl.classList.add('hidden');
+        }
+      }
+      const modal = document.getElementById('installHelpModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeInstallHelpModal() {
+      const modal = document.getElementById('installHelpModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openResearchModal() {
+      const modal = document.getElementById('researchModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeResearchModal() {
+      const modal = document.getElementById('researchModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    /**
+     * Initialize App on Load
+     */
+    function initApp() {
+      initPwaIconsAndManifest();
+
+      try {
+        const saved = localStorage.getItem('ironrank_m3_v1') || localStorage.getItem('ironrank_state_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+
+      // Apply Material theme
+      applyTheme(appState.theme || 'dark');
+
+      // Sync UI inputs safely
+      const apiInput = document.getElementById('apiKeyInput');
+      if (apiInput) apiInput.value = appState.apiKey || '';
+      const geminiInput = document.getElementById('geminiKeyInput');
+      if (geminiInput) geminiInput.value = appState.geminiKey || '';
+      const limitInput = document.getElementById('workoutLimitInput');
+      if (limitInput) limitInput.value = appState.workoutLimit || 50;
+      const heightInput = document.getElementById('heightInput');
+      if (heightInput) heightInput.value = appState.heightInches || 68;
+      const ageInput = document.getElementById('ageInput');
+      if (ageInput) ageInput.value = appState.age || 45;
+      const fwInput = document.getElementById('fallbackWeightInput');
+      if (fwInput) {
+        fwInput.value = appState.unit === 'kg'
+          ? +((appState.fallbackWeightLbs || 185) / KG_TO_LBS).toFixed(1)
+          : (appState.fallbackWeightLbs || 185);
+      }
+      const bfInput = document.getElementById('fallbackBfInput');
+      if (bfInput) bfInput.value = appState.fallbackBf || 18.5;
+
+      syncSegmentedButtons();
+      syncSwitches();
+      syncGoalChips();
+      updateUnitLabels();
+      updateProfileHelpers();
+      updateGeminiBadges();
+
+      // Top App Bar scroll elevation hairline
+      window.addEventListener('scroll', () => {
+        const bar = document.getElementById('topAppBar');
+        if (!bar) return;
+        if (window.scrollY > 8) {
+          bar.classList.add('m3-border-variant');
+          bar.classList.remove('border-transparent');
+        } else {
+          bar.classList.remove('m3-border-variant');
+          bar.classList.add('border-transparent');
+        }
+      });
+
+      if (appState.workouts && appState.workouts.length > 0) {
+        if (!appState.isDemoMode && appState.apiKey) {
+          const settingsEl = document.getElementById('settingsPanel');
+          if (settingsEl) settingsEl.classList.add('hidden');
+        }
+        renderDashboard();
+      } else if (appState.apiKey) {
+        syncHevyData();
+      } else {
+        loadDemoData(true);
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem('ironrank_m3_v1', JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * MATERIAL DESIGN 3 COMPONENT CONTROLLERS
+     * ============================================================================
+     */
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      }
+    }
+
+    function toggleTheme() {
+      const nextTheme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      persistState();
+      showSnackbar(`Switched to Material ${nextTheme === 'dark' ? 'Dark' : 'Light'} theme`);
+    }
+
+    function showSnackbar(message) {
+      const bar = document.getElementById('m3Snackbar');
+      const textEl = document.getElementById('snackbarText');
+      if (!bar || !textEl) return;
+      textEl.innerHTML = message;
+      bar.classList.remove('translate-y-24', 'opacity-0');
+      bar.classList.add('translate-y-0', 'opacity-100');
+
+      if (snackbarTimeout) clearTimeout(snackbarTimeout);
+      snackbarTimeout = setTimeout(() => {
+        hideSnackbar();
+      }, 4500);
+    }
+
+    function hideSnackbar() {
+      const bar = document.getElementById('m3Snackbar');
+      if (!bar) return;
+      bar.classList.add('translate-y-24', 'opacity-0');
+      bar.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    function toggleSettingsPanel() {
+      const panel = document.getElementById('settingsPanel');
+      if (panel) panel.classList.toggle('hidden');
+    }
+
+    function toggleApiVisibility() {
+      const input = document.getElementById('apiKeyInput');
+      const icon = document.getElementById('apiEyeIcon');
+      if (!input || !icon) return;
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      icon.textContent = isPass ? 'visibility_off' : 'visibility';
+    }
+
+    function toggleGeminiVisibility() {
+      const input = document.getElementById('geminiKeyInput');
+      const icon = document.getElementById('geminiEyeIcon');
+      if (!input || !icon) return;
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      icon.textContent = isPass ? 'visibility_off' : 'visibility';
+    }
+
+    function syncSegmentedButtons() {
+      const lbmBtn = document.getElementById('segModeLbm');
+      const totBtn = document.getElementById('segModeTotal');
+      if (lbmBtn && totBtn) {
+        if (appState.scoringMode === 'lbm') {
+          lbmBtn.classList.add('selected');
+          lbmBtn.innerHTML = '<span class="material-symbols-rounded text-[16px]">check</span><span>Lean Mass (LBM)</span>';
+          totBtn.classList.remove('selected');
+          totBtn.innerHTML = '<span>Total Weight</span>';
+        } else {
+          totBtn.classList.add('selected');
+          totBtn.innerHTML = '<span class="material-symbols-rounded text-[16px]">check</span><span>Total Weight</span>';
+          lbmBtn.classList.remove('selected');
+          lbmBtn.innerHTML = '<span>Lean Mass (LBM)</span>';
+        }
+      }
+
+      const lbsBtn = document.getElementById('segUnitLbs');
+      const kgBtn = document.getElementById('segUnitKg');
+      if (lbsBtn && kgBtn) {
+        if (appState.unit === 'lbs') {
+          lbsBtn.classList.add('selected');
+          lbsBtn.innerHTML = '<span class="material-symbols-rounded text-[16px]">check</span><span>Pounds (LBS)</span>';
+          kgBtn.classList.remove('selected');
+          kgBtn.innerHTML = '<span>Kilograms (KG)</span>';
+        } else {
+          kgBtn.classList.add('selected');
+          kgBtn.innerHTML = '<span class="material-symbols-rounded text-[16px]">check</span><span>Kilograms (KG)</span>';
+          lbsBtn.classList.remove('selected');
+          lbsBtn.innerHTML = '<span>Pounds (LBS)</span>';
+        }
+      }
+    }
+
+    function setScoringMode(mode) {
+      appState.scoringMode = mode;
+      syncSegmentedButtons();
+      persistState();
+      renderDashboard();
+    }
+
+    function setUnits(newUnit) {
+      if (appState.unit === newUnit) return;
+      appState.unit = newUnit;
+
+      const fwInput = document.getElementById('fallbackWeightInput');
+      if (fwInput) {
+        let val = parseFloat(fwInput.value) || 185;
+        val = newUnit === 'kg' ? +(val / KG_TO_LBS).toFixed(1) : +(val * KG_TO_LBS).toFixed(1);
+        fwInput.value = val;
+        appState.fallbackWeightLbs = newUnit === 'lbs' ? val : val * KG_TO_LBS;
+      }
+
+      syncSegmentedButtons();
+      updateUnitLabels();
+      persistState();
+      renderDashboard();
+    }
+
+    function updateUnitLabels() {
+      document.querySelectorAll('.unit-text').forEach(el => {
+        el.textContent = appState.unit;
+      });
+    }
+
+    function syncSwitches() {
+      setSwitchVisual('heightLeverSwitch', appState.useHeightLever !== false);
+      setSwitchVisual('demoModeSwitch', !!appState.isDemoMode);
+      setSwitchVisual('showHiddenSwitch', !!appState.showHidden);
+    }
+
+    function setSwitchVisual(id, isChecked) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const thumb = el.querySelector('.m3-switch-thumb');
+      if (isChecked) {
+        el.classList.add('checked');
+        el.setAttribute('aria-checked', 'true');
+        if (thumb) thumb.innerHTML = '<span class="material-symbols-rounded text-[14px]">check</span>';
+      } else {
+        el.classList.remove('checked');
+        el.setAttribute('aria-checked', 'false');
+        if (thumb) thumb.innerHTML = '';
+      }
+    }
+
+    function toggleHeightLeverSwitch() {
+      appState.useHeightLever = !appState.useHeightLever;
+      syncSwitches();
+      persistState();
+      renderDashboard();
+    }
+
+    function toggleDemoModeSwitch() {
+      if (!appState.isDemoMode) {
+        loadDemoData(false);
+      } else if (appState.apiKey) {
+        syncHevyData();
+      } else {
+        showSnackbar('Enter your Hevy Pro API key above to switch from Demo Mode to live data.');
+      }
+    }
+
+    function toggleShowHidden() {
+      appState.showHidden = !appState.showHidden;
+      syncSwitches();
+      persistState();
+      renderDashboard();
+    }
+
+    function syncGoalChips() {
+      const activeGoal = appState.trainingGoal || 'hypertrophy';
+      document.querySelectorAll('#goalChipGroup .m3-filter-chip').forEach(chip => {
+        const g = chip.dataset.goal;
+        const spanEl = chip.querySelector('span:last-child');
+        const label = spanEl ? spanEl.textContent : '';
+        if (g === activeGoal) {
+          chip.classList.add('selected');
+          chip.innerHTML = `<span class="material-symbols-rounded text-[16px]">check</span><span>${label}</span>`;
+        } else {
+          chip.classList.remove('selected');
+          chip.innerHTML = `<span>${label}</span>`;
+        }
+      });
+    }
+
+    function setTrainingGoal(goalKey) {
+      appState.trainingGoal = goalKey;
+      syncGoalChips();
+      persistState();
+      renderDashboard();
+    }
+
+    function setMuscleFilter(muscle) {
+      appState.selectedMuscle = muscle;
+      document.querySelectorAll('.muscle-tab').forEach(btn => {
+        const m = btn.dataset.muscle;
+        const text = m === 'All' ? 'All Lifts' : m;
+        if (m === muscle) {
+          btn.classList.add('selected');
+          btn.innerHTML = `<span class="material-symbols-rounded text-[16px]">check</span><span>${text}</span>`;
+        } else {
+          btn.classList.remove('selected');
+          btn.innerHTML = `<span>${text}</span>`;
+        }
+      });
+      renderDashboard();
+    }
+
+    function setEquipmentFilter(equip) {
+      appState.selectedEquipment = equip;
+      document.querySelectorAll('.equip-chip').forEach(btn => {
+        const eq = btn.dataset.equip;
+        const spanEl = btn.querySelector('span:last-child');
+        const text = spanEl ? spanEl.textContent : '';
+        if (eq === equip) {
+          btn.classList.add('selected');
+          btn.innerHTML = `<span class="material-symbols-rounded text-[16px]">check</span><span>${text}</span>`;
+        } else {
+          btn.classList.remove('selected');
+          btn.innerHTML = `<span>${text}</span>`;
+        }
+      });
+      renderDashboard();
+    }
+
+    function updateGeminiBadges() {
+      const hasGemini = !!(appState.geminiKey && appState.geminiKey.trim().length > 10);
+      const engineBadge = document.getElementById('coachEngineBadge');
+      const statusPill = document.getElementById('geminiStatusPill');
+      if (!engineBadge || !statusPill) return;
+      if (hasGemini) {
+        engineBadge.textContent = 'Science Engine + Gemini AI';
+        statusPill.textContent = 'Gemini AI Connected';
+        statusPill.style.backgroundColor = 'var(--md-sys-color-success-container)';
+        statusPill.style.color = 'var(--md-sys-color-on-success-container)';
+      } else {
+        engineBadge.textContent = 'Exercise Science Engine';
+        statusPill.textContent = 'Built-In Mode';
+        statusPill.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+        statusPill.style.color = 'var(--md-sys-color-on-surface-variant)';
+      }
+    }
+
+    function updateProfileHelpers() {
+      const heightInput = document.getElementById('heightInput');
+      const heightHelper = document.getElementById('heightDisplayHelper');
+      if (heightInput && heightHelper) {
+        const h = parseFloat(heightInput.value) || 68;
+        const feet = Math.floor(h / 12);
+        const inches = Math.round(h % 12);
+        const cm = Math.round(h * 2.54);
+        heightHelper.textContent = `${feet} ft ${inches} in (${cm} cm)`;
+      }
+
+      const ageInput = document.getElementById('ageInput');
+      const ageHelper = document.getElementById('ageMultiplierHelper');
+      if (ageInput && ageHelper) {
+        const age = parseInt(ageInput.value) || 45;
+        const mult = getAgeMultiplier(age);
+        const boostPct = ((mult - 1) * 100).toFixed(1);
+        ageHelper.textContent = mult > 1 ? `Masters curve: +${boostPct}% age boost` : 'Peak age bracket (1.00x)';
+      }
+    }
+
+    function saveSettingsAndRecalculate() {
+      const apiInput = document.getElementById('apiKeyInput');
+      const geminiInput = document.getElementById('geminiKeyInput');
+      const limitInput = document.getElementById('workoutLimitInput');
+      const heightInput = document.getElementById('heightInput');
+      const ageInput = document.getElementById('ageInput');
+      const fwInput = document.getElementById('fallbackWeightInput');
+      const bfInput = document.getElementById('fallbackBfInput');
+
+      if (apiInput) appState.apiKey = apiInput.value.trim();
+      if (geminiInput) appState.geminiKey = geminiInput.value.trim();
+      if (limitInput) appState.workoutLimit = parseInt(limitInput.value) || 50;
+      if (heightInput) appState.heightInches = parseFloat(heightInput.value) || 68;
+      if (ageInput) appState.age = parseInt(ageInput.value) || 45;
+
+      const rawFallbackWt = fwInput ? (parseFloat(fwInput.value) || 185) : 185;
+      appState.fallbackWeightLbs = appState.unit === 'lbs' ? rawFallbackWt : rawFallbackWt * KG_TO_LBS;
+      appState.fallbackBf = bfInput ? (parseFloat(bfInput.value) || 18.5) : 18.5;
+
+      updateProfileHelpers();
+      updateGeminiBadges();
+      persistState();
+      renderDashboard();
+    }
+
+    function saveAndFetch() {
+      saveSettingsAndRecalculate();
+      if (appState.apiKey) {
+        syncHevyData();
+      } else {
+        showSnackbar('Enter a valid Hevy Pro API key, or keep Demo Mode active to preview.');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * HEVY PRO API SYNC & DEMO DATASET
+     * ============================================================================
+     */
+    async function syncHevyData() {
+      const apiInput = document.getElementById('apiKeyInput');
+      const apiKey = apiInput ? apiInput.value.trim() : (appState.apiKey || '');
+      if (!apiKey) {
+        const panel = document.getElementById('settingsPanel');
+        if (panel) panel.classList.remove('hidden');
+        showSnackbar('Enter your Hevy Pro API key in Setup to sync live workouts and scale data.');
+        return;
+      }
+
+      appState.apiKey = apiKey;
+      const limitInput = document.getElementById('workoutLimitInput');
+      appState.workoutLimit = limitInput ? (parseInt(limitInput.value) || 50) : (appState.workoutLimit || 50);
+      persistState();
+
+      const syncBtn = document.getElementById('syncBtn');
+      const syncIcon = document.getElementById('syncIcon');
+      const syncBtnText = document.getElementById('syncBtnText');
+
+      if (syncBtn) syncBtn.disabled = true;
+      if (syncIcon) syncIcon.classList.add('animate-spin');
+      if (syncBtnText) syncBtnText.textContent = 'Syncing...';
+
+      try {
+        const headers = {
+          'api-key': apiKey,
+          'Accept': 'application/json'
+        };
+
+        // 1. Fetch Body Measurements (up to 30 recent scale logs)
+        let allMeasurements = [];
+        for (let page = 1; page <= 3; page++) {
+          const res = await fetch(`https://api.hevyapp.com/v1/body_measurements?page=${page}&pageSize=10`, { headers });
+          if (!res.ok) {
+            if (res.status === 401 || res.status === 403) {
+              throw new Error('Invalid Hevy API Key. Verify your key in Hevy Developer Settings.');
+            }
+            throw new Error(`Hevy Body Measurements API error (${res.status})`);
+          }
+          const data = await res.json();
+          const batch = data.body_measurements || [];
+          allMeasurements = allMeasurements.concat(batch);
+          if (batch.length < 10) break;
+        }
+
+        // 2. Fetch Workouts up to selected depth
+        const maxPages = Math.ceil(appState.workoutLimit / 10);
+        let allWorkouts = [];
+        for (let page = 1; page <= maxPages; page++) {
+          const res = await fetch(`https://api.hevyapp.com/v1/workouts?page=${page}&pageSize=10`, { headers });
+          if (!res.ok) {
+            throw new Error(`Hevy Workouts API error (${res.status})`);
+          }
+          const data = await res.json();
+          const batch = data.workouts || [];
+          allWorkouts = allWorkouts.concat(batch);
+          if (batch.length < 10 || allWorkouts.length >= appState.workoutLimit) break;
+        }
+
+        appState.bodyMeasurements = allMeasurements;
+        appState.workouts = allWorkouts;
+        appState.isDemoMode = false;
+        syncSwitches();
+        persistState();
+
+        const settingsEl = document.getElementById('settingsPanel');
+        if (settingsEl) settingsEl.classList.add('hidden');
+        showSnackbar(`Synced ${allWorkouts.length} workouts & ${allMeasurements.length} scale entries from Hevy Pro.`);
+        renderDashboard();
+      } catch (err) {
+        console.error(err);
+        showSnackbar(`Sync issue: ${err.message}`);
+      } finally {
+        if (syncBtn) syncBtn.disabled = false;
+        if (syncIcon) syncIcon.classList.remove('animate-spin');
+        if (syncBtnText) syncBtnText.textContent = 'Sync';
+      }
+    }
+
+    function loadDemoData(silent = false) {
+      const now = Date.now();
+      const dayMs = 86400000;
+
+      const demoMeasurements = [];
+      for (let i = 14; i >= 0; i--) {
+        const d = new Date(now - i * dayMs).toISOString().split('T')[0];
+        const wtLbs = 185.4 - (14 - i) * 0.1 + Math.sin(i * 1.3) * 0.6;
+        const bf = 18.4 - (14 - i) * 0.05 + Math.cos(i * 1.1) * 0.25;
+        demoMeasurements.push({
+          date: d,
+          weight_kg: +(wtLbs / KG_TO_LBS).toFixed(2),
+          fat_percent: +bf.toFixed(1)
+        });
+      }
+
+      const demoWorkouts = [
+        {
+          id: 'demo-1',
+          title: 'Upper Push & Chest Focus',
+          start_time: new Date(now - 1 * dayMs).toISOString(),
+          exercises: [
+            {
+              title: 'Incline Dumbbell Bench Press',
+              sets: [
+                { type: 'warmup', weight_kg: 18.14, reps: 12 },
+                { type: 'normal', weight_kg: 31.75, reps: 9 },
+                { type: 'normal', weight_kg: 31.75, reps: 8 }
+              ]
+            },
+            {
+              title: 'Seated Chest Press Machine',
+              sets: [
+                { type: 'normal', weight_kg: 81.65, reps: 10 },
+                { type: 'normal', weight_kg: 88.45, reps: 8 }
+              ]
+            },
+            {
+              title: 'Pec Deck Machine Fly',
+              sets: [{ type: 'normal', weight_kg: 68.04, reps: 11 }]
+            },
+            {
+              title: 'Shoulder Press Machine',
+              sets: [{ type: 'normal', weight_kg: 54.43, reps: 9 }]
+            },
+            {
+              title: 'Cable Rope Tricep Pushdown',
+              sets: [{ type: 'normal', weight_kg: 36.29, reps: 11 }]
+            }
+          ]
+        },
+        {
+          id: 'demo-2',
+          title: 'Upper Pull & Arms',
+          start_time: new Date(now - 3 * dayMs).toISOString(),
+          exercises: [
+            {
+              title: 'Wide Grip Lat Pulldown (Cable)',
+              sets: [
+                { type: 'warmup', weight_kg: 45.36, reps: 12 },
+                { type: 'normal', weight_kg: 74.84, reps: 9 }
+              ]
+            },
+            {
+              title: 'Seated Cable Row',
+              sets: [{ type: 'normal', weight_kg: 72.57, reps: 10 }]
+            },
+            {
+              title: 'One Arm Dumbbell Row',
+              sets: [{ type: 'normal', weight_kg: 36.29, reps: 10 }]
+            },
+            {
+              title: 'Lateral Raise Machine',
+              sets: [{ type: 'normal', weight_kg: 34.02, reps: 12 }]
+            },
+            {
+              title: 'Rope Hammer Curl (Cable)',
+              sets: [{ type: 'normal', weight_kg: 31.75, reps: 10 }]
+            }
+          ]
+        },
+        {
+          id: 'demo-3',
+          title: 'Lower Body Machine & DB',
+          start_time: new Date(now - 5 * dayMs).toISOString(),
+          exercises: [
+            {
+              title: 'Seated Leg Press Machine',
+              sets: [
+                { type: 'warmup', weight_kg: 108.86, reps: 12 },
+                { type: 'normal', weight_kg: 176.90, reps: 10 }
+              ]
+            },
+            {
+              title: 'Seated Leg Curl Machine',
+              sets: [{ type: 'normal', weight_kg: 65.77, reps: 10 }]
+            },
+            {
+              title: 'Leg Extension Machine',
+              sets: [{ type: 'normal', weight_kg: 74.84, reps: 11 }]
+            },
+            {
+              title: 'Dumbbell Romanian Deadlift',
+              sets: [{ type: 'normal', weight_kg: 34.02, reps: 10 }]
+            }
+          ]
+        }
+      ];
+
+      appState.bodyMeasurements = demoMeasurements;
+      appState.workouts = demoWorkouts;
+      appState.isDemoMode = true;
+      syncSwitches();
+      persistState();
+      renderDashboard();
+
+      if (!silent) {
+        showSnackbar('Loaded sample dumbbell, cable, and machine workout data.');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * BIOMETRIC, LEAN BODY MASS (LBM) & RANKING MATH
+     * ============================================================================
+     */
+    function getAgeMultiplier(age) {
+      if (age <= 39) return 1.0;
+      const yearsOver = Math.min(age - 39, 45);
+      return 1 + (yearsOver * 0.01) + Math.pow(yearsOver / 40, 2) * 0.18;
+    }
+
+    function getHeightMultiplier(heightInches) {
+      if (!appState.useHeightLever) return 1.0;
+      const deltaInches = heightInches - 69;
+      return Math.max(0.90, Math.min(1.12, 1 + deltaInches * 0.008));
+    }
+
+    function getRollingBodyComp(targetIsoDate) {
+      const targetTime = targetIsoDate ? new Date(targetIsoDate).getTime() : Date.now();
+      const sevenDaysMs = 7 * 86400000;
+
+      const sorted = [...(appState.bodyMeasurements || [])]
+        .filter(m => m.weight_kg)
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+      if (sorted.length === 0) {
+        return {
+          weightLbs: appState.fallbackWeightLbs,
+          bfPercent: appState.fallbackBf,
+          source: 'Manual Fallback',
+          hasBf: false
+        };
+      }
+
+      const windowEntries = sorted.filter(m => {
+        const t = new Date(m.date).getTime();
+        return t <= targetTime + 86400000 && t >= targetTime - sevenDaysMs;
+      });
+
+      const sample = windowEntries.length > 0 ? windowEntries : sorted.slice(0, 3);
+      const avgKg = sample.reduce((acc, m) => acc + parseFloat(m.weight_kg), 0) / sample.length;
+      const bfEntries = sample.filter(m => m.fat_percent !== null && m.fat_percent !== undefined && !isNaN(parseFloat(m.fat_percent)));
+      const avgBf = bfEntries.length > 0
+        ? bfEntries.reduce((acc, m) => acc + parseFloat(m.fat_percent), 0) / bfEntries.length
+        : appState.fallbackBf;
+
+      return {
+        weightLbs: avgKg * KG_TO_LBS,
+        bfPercent: avgBf,
+        source: appState.isDemoMode ? 'Arboleaf Demo' : `Hevy (${sample.length}d avg)`,
+        hasBf: bfEntries.length > 0
+      };
+    }
+
+    function computeBodyMetrics(weightLbs, bfPercent) {
+      const clampedBf = Math.max(4, Math.min(55, bfPercent));
+      const lbmLbs = weightLbs * (1 - clampedBf / 100);
+      const lbmKg = lbmLbs / KG_TO_LBS;
+      const heightMeters = appState.heightInches * IN_TO_M;
+      const ffmi = lbmKg / (heightMeters * heightMeters);
+
+      const effectiveWeightLbs = appState.scoringMode === 'lbm'
+        ? (lbmLbs / 0.85)
+        : weightLbs;
+
+      return { weightLbs, bfPercent: clampedBf, lbmLbs, ffmi, effectiveWeightLbs };
+    }
+
+    function calculateE1RM(weightLbs, reps) {
+      if (reps <= 1) return weightLbs;
+      const cappedReps = Math.min(reps, 15);
+      return weightLbs * (1 + cappedReps / 30);
+    }
+
+    function matchExerciseNorm(title) {
+      const lower = title.toLowerCase();
+      for (const norm of EXERCISE_NORMS) {
+        if (norm.keywords.some(k => lower.includes(k))) {
+          return norm;
+        }
+      }
+      let equipment = 'Machine';
+      if (lower.includes('dumbbell') || lower.includes('db ')) equipment = 'Dumbbell';
+      else if (lower.includes('cable') || lower.includes('rope') || lower.includes('pulldown')) equipment = 'Cable';
+      else if (lower.includes('barbell') || lower.includes('smith')) equipment = 'Barbell';
+
+      let muscle = 'Chest';
+      if (lower.includes('row') || lower.includes('lat') || lower.includes('pull') || lower.includes('back')) muscle = 'Back';
+      else if (lower.includes('shoulder') || lower.includes('lateral') || lower.includes('delt') || lower.includes('press')) muscle = 'Shoulders';
+      else if (lower.includes('curl') || lower.includes('tricep') || lower.includes('dip') || lower.includes('bicep')) muscle = 'Arms';
+      else if (lower.includes('leg') || lower.includes('squat') || lower.includes('calf') || lower.includes('glute') || lower.includes('rdl')) muscle = 'Legs';
+
+      return {
+        keywords: [],
+        muscle,
+        equipment,
+        defaultDbPerHand: equipment === 'Dumbbell',
+        ratios: [0.35, 0.55, 0.75, 0.95, 1.15, 1.35, 1.55]
+      };
+    }
+
+    function evaluateRatioScore(adjustedRatio, thresholds) {
+      let tierIdx = 0;
+      for (let i = thresholds.length - 1; i >= 0; i--) {
+        if (adjustedRatio >= thresholds[i]) {
+          tierIdx = i;
+          break;
+        }
+      }
+
+      const currentTier = TIERS[tierIdx];
+      const nextTier = TIERS[tierIdx + 1] || null;
+      const currentMinRatio = thresholds[tierIdx];
+      const nextMinRatio = nextTier ? thresholds[tierIdx + 1] : currentMinRatio * 1.15;
+
+      let progressPct = 100;
+      let score = currentTier.minScore;
+
+      if (nextTier) {
+        const span = Math.max(0.01, nextMinRatio - currentMinRatio);
+        const rawProgress = Math.max(0, Math.min(1, (adjustedRatio - currentMinRatio) / span));
+        progressPct = Math.round(rawProgress * 100);
+        const scoreSpan = nextTier.minScore - currentTier.minScore;
+        score = currentTier.minScore + rawProgress * scoreSpan;
+      } else {
+        const extra = Math.min(4, ((adjustedRatio - currentMinRatio) / currentMinRatio) * 10);
+        score = Math.min(100, currentTier.minScore + extra);
+      }
+
+      const subRank = progressPct >= 67 ? 'I' : progressPct >= 34 ? 'II' : 'III';
+      const tierDisplay = tierIdx === TIERS.length - 1 ? currentTier.name : `${currentTier.name} ${subRank}`;
+
+      return {
+        tier: currentTier,
+        tierDisplay,
+        nextTier,
+        progressPct,
+        score,
+        nextRatioThreshold: nextTier ? nextMinRatio : null
+      };
+    }
+
+    function analyzeAllExercises() {
+      const exerciseMap = new Map();
+      const ageMult = getAgeMultiplier(appState.age);
+      const heightMult = getHeightMultiplier(appState.heightInches);
+
+      for (const workout of (appState.workouts || [])) {
+        const wDate = workout.start_time || new Date().toISOString();
+        const bodyComp = getRollingBodyComp(wDate);
+        const bodyMetrics = computeBodyMetrics(bodyComp.weightLbs, bodyComp.bfPercent);
+
+        for (const ex of (workout.exercises || [])) {
+          const title = ex.title || 'Unknown Exercise';
+          const norm = matchExerciseNorm(title);
+
+          if (!appState.calibrations[title]) {
+            appState.calibrations[title] = {
+              pulleyMultiplier: 1.0,
+              dbDoubleHand: !!norm.defaultDbPerHand,
+              customMuscle: norm.muscle,
+              includeInRank: true,
+              hiddenFromDashboard: false
+            };
+          }
+          const cal = appState.calibrations[title];
+          if (cal.includeInRank === undefined) cal.includeInRank = true;
+          if (cal.hiddenFromDashboard === undefined) cal.hiddenFromDashboard = false;
+
+          const dbFactor = (norm.equipment === 'Dumbbell' && cal.dbDoubleHand) ? 2.0 : 1.0;
+          const totalEquipFactor = (cal.pulleyMultiplier || 1.0) * dbFactor;
+
+          for (const set of (ex.sets || [])) {
+            if (set.type === 'warmup') continue;
+            const rawKg = parseFloat(set.weight_kg);
+            const reps = parseInt(set.reps, 10);
+            if (!rawKg || rawKg <= 0 || !reps || reps <= 0) continue;
+
+            const rawLbs = rawKg * KG_TO_LBS;
+            const calibratedWeightLbs = rawLbs * totalEquipFactor;
+            const e1rmLbs = calculateE1RM(calibratedWeightLbs, reps);
+            const rawRatio = e1rmLbs / bodyMetrics.effectiveWeightLbs;
+            const adjustedRatio = rawRatio * ageMult * heightMult;
+            const evalResult = evaluateRatioScore(adjustedRatio, norm.ratios);
+
+            const existing = exerciseMap.get(title);
+            if (!existing || evalResult.score > existing.evalResult.score) {
+              exerciseMap.set(title, {
+                title,
+                muscle: cal.customMuscle || norm.muscle,
+                equipment: norm.equipment,
+                norm,
+                calibration: cal,
+                bestSetRawLbs: rawLbs,
+                bestSetReps: reps,
+                e1rmLbs,
+                adjustedRatio,
+                rawRatio,
+                evalResult,
+                workoutDate: wDate,
+                effectiveWeightLbs: bodyMetrics.effectiveWeightLbs,
+                ageMult,
+                heightMult,
+                includeInRank: cal.includeInRank,
+                hiddenFromDashboard: cal.hiddenFromDashboard
+              });
+            }
+          }
+        }
+      }
+
+      const latestComp = getRollingBodyComp(new Date().toISOString());
+      const latestMetrics = computeBodyMetrics(latestComp.weightLbs, latestComp.bfPercent);
+
+      for (const custom of (appState.customExercises || [])) {
+        const title = custom.title;
+        const norm = matchExerciseNorm(title);
+        if (!appState.calibrations[title]) {
+          appState.calibrations[title] = {
+            pulleyMultiplier: 1.0,
+            dbDoubleHand: custom.equipment === 'Dumbbell',
+            customMuscle: custom.muscle || norm.muscle,
+            includeInRank: true,
+            hiddenFromDashboard: false
+          };
+        }
+        const cal = appState.calibrations[title];
+        const dbFactor = (custom.equipment === 'Dumbbell' && cal.dbDoubleHand) ? 2.0 : 1.0;
+        const calibratedWeightLbs = custom.weightLbs * (cal.pulleyMultiplier || 1.0) * dbFactor;
+        const e1rmLbs = calculateE1RM(calibratedWeightLbs, custom.reps);
+        const rawRatio = e1rmLbs / latestMetrics.effectiveWeightLbs;
+        const adjustedRatio = rawRatio * ageMult * heightMult;
+        const evalResult = evaluateRatioScore(adjustedRatio, norm.ratios);
+
+        exerciseMap.set(title, {
+          title,
+          muscle: cal.customMuscle || custom.muscle,
+          equipment: custom.equipment,
+          norm,
+          calibration: cal,
+          bestSetRawLbs: custom.weightLbs,
+          bestSetReps: custom.reps,
+          e1rmLbs,
+          adjustedRatio,
+          rawRatio,
+          evalResult,
+          workoutDate: custom.date || new Date().toISOString(),
+          effectiveWeightLbs: latestMetrics.effectiveWeightLbs,
+          ageMult,
+          heightMult,
+          includeInRank: cal.includeInRank !== false,
+          hiddenFromDashboard: !!cal.hiddenFromDashboard
+        });
+      }
+
+      return Array.from(exerciseMap.values());
+    }
+
+    /**
+     * ============================================================================
+     * RENDERING, MODAL & INTERACTIVE CONTROLS
+     * ============================================================================
+     */
+    function formatWeight(lbsVal) {
+      if (appState.unit === 'kg') {
+        return `${(lbsVal / KG_TO_LBS).toFixed(1)} kg`;
+      }
+      return `${Math.round(lbsVal * 10) / 10} lbs`;
+    }
+
+    function updateCalibration(title, field, value) {
+      if (!appState.calibrations[title]) return;
+      appState.calibrations[title][field] = value;
+      persistState();
+      renderDashboard();
+      const modal = document.getElementById('manageLiftsModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        renderManageLiftsList();
+      }
+    }
+
+    function toggleLiftInclusion(title) {
+      if (!appState.calibrations[title]) return;
+      const next = !appState.calibrations[title].includeInRank;
+      appState.calibrations[title].includeInRank = next;
+      persistState();
+      renderDashboard();
+      const modal = document.getElementById('manageLiftsModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        renderManageLiftsList();
+      }
+      showSnackbar(`${next ? 'Included' : 'Excluded'} "${title}" ${next ? 'in' : 'from'} Overall Rank.`);
+    }
+
+    function toggleLiftHidden(title) {
+      if (!appState.calibrations[title]) return;
+      const next = !appState.calibrations[title].hiddenFromDashboard;
+      appState.calibrations[title].hiddenFromDashboard = next;
+      persistState();
+      renderDashboard();
+      const modal = document.getElementById('manageLiftsModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        renderManageLiftsList();
+      }
+      showSnackbar(`${next ? 'Hidden' : 'Restored'} "${title}" ${next ? 'from' : 'to'} dashboard.`);
+    }
+
+    function toggleCardCalibration(cardId) {
+      const el = document.getElementById(cardId);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function openManageLiftsModal() {
+      const modal = document.getElementById('manageLiftsModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        renderManageLiftsList();
+      }
+    }
+
+    function closeManageLiftsModal() {
+      const modal = document.getElementById('manageLiftsModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function applyBulkPreset(preset) {
+      const allLifts = analyzeAllExercises();
+      if (preset === 'includeAllVisible') {
+        allLifts.forEach(l => {
+          if (!l.hiddenFromDashboard) appState.calibrations[l.title].includeInRank = true;
+        });
+        showSnackbar('Included all visible lifts in Overall Composite Rank.');
+      } else if (preset === 'top6Main') {
+        const sorted = [...allLifts].sort((a, b) => b.evalResult.score - a.evalResult.score);
+        const top6Titles = new Set(sorted.slice(0, 6).map(l => l.title));
+        allLifts.forEach(l => {
+          appState.calibrations[l.title].includeInRank = top6Titles.has(l.title);
+        });
+        showSnackbar('Set Overall Composite Rank to your Top 6 highest-scoring lifts.');
+      } else if (preset === 'showAll') {
+        allLifts.forEach(l => {
+          appState.calibrations[l.title].hiddenFromDashboard = false;
+        });
+        showSnackbar('Restored all hidden lifts to the dashboard.');
+      }
+      persistState();
+      renderDashboard();
+      renderManageLiftsList();
+    }
+
+    function addCustomExercise() {
+      const titleInput = document.getElementById('customExTitle');
+      const muscleInput = document.getElementById('customExMuscle');
+      const equipInput = document.getElementById('customExEquip');
+      const wtInput = document.getElementById('customExWeight');
+      const repsInput = document.getElementById('customExReps');
+
+      if (!titleInput || !muscleInput || !equipInput || !wtInput || !repsInput) return;
+
+      const title = titleInput.value.trim();
+      const weightVal = parseFloat(wtInput.value);
+      const repsVal = parseInt(repsInput.value, 10);
+
+      if (!title || !weightVal || weightVal <= 0 || !repsVal || repsVal <= 0) {
+        showSnackbar('Enter an exercise name, valid weight, and reps to add a custom lift.');
+        return;
+      }
+
+      const weightLbs = appState.unit === 'lbs' ? weightVal : weightVal * KG_TO_LBS;
+      appState.customExercises = (appState.customExercises || []).filter(c => c.title.toLowerCase() !== title.toLowerCase());
+      appState.customExercises.push({
+        title,
+        muscle: muscleInput.value,
+        equipment: equipInput.value,
+        weightLbs,
+        reps: repsVal,
+        date: new Date().toISOString()
+      });
+
+      appState.calibrations[title] = {
+        pulleyMultiplier: 1.0,
+        dbDoubleHand: equipInput.value === 'Dumbbell',
+        customMuscle: muscleInput.value,
+        includeInRank: true,
+        hiddenFromDashboard: false
+      };
+
+      titleInput.value = '';
+      wtInput.value = '';
+      repsInput.value = '';
+
+      persistState();
+      renderDashboard();
+      renderManageLiftsList();
+      showSnackbar(`Added "${title}" to your dashboard and composite rank.`);
+    }
+
+    function renderManageLiftsList() {
+      const allLifts = analyzeAllExercises().sort((a, b) => b.evalResult.score - a.evalResult.score);
+      const searchEl = document.getElementById('modalSearchInput');
+      const statusEl = document.getElementById('modalStatusFilter');
+      const muscleEl = document.getElementById('modalMuscleFilter');
+
+      const search = searchEl ? searchEl.value.toLowerCase() : '';
+      const statusFilter = statusEl ? statusEl.value : 'all';
+      const muscleFilter = muscleEl ? muscleEl.value : 'All';
+
+      const activeInRankCount = allLifts.filter(l => l.includeInRank).length;
+      const summaryEl = document.getElementById('modalSummaryCount');
+      if (summaryEl) summaryEl.textContent = `${activeInRankCount} of ${allLifts.length} lifts active in rank`;
+
+      const filtered = allLifts.filter(l => {
+        if (search && !l.title.toLowerCase().includes(search)) return false;
+        if (muscleFilter !== 'All' && l.muscle !== muscleFilter) return false;
+        if (statusFilter === 'ranked' && !l.includeInRank) return false;
+        if (statusFilter === 'unranked' && l.includeInRank) return false;
+        if (statusFilter === 'hidden' && !l.hiddenFromDashboard) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('manageLiftsList');
+      if (!listEl) return;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="m3-text-variant py-8 text-center text-xs">No exercises match the current filter.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(lift => {
+        const safeTitle = lift.title.replace(/'/g, "\\'");
+        const { tier, tierDisplay, score } = lift.evalResult;
+        return `
+          <div class="m3-surface-container m3-border-variant flex flex-col justify-between gap-3 rounded-2xl border p-3.5 sm:flex-row sm:items-center ${lift.hiddenFromDashboard ? 'opacity-65' : ''}">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="m3-surface-highest rounded-md px-2 py-0.5 text-[10px] font-medium uppercase">${lift.muscle}</span>
+                <span class="rounded-md px-2 py-0.5 text-[10px] font-medium" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">${lift.equipment}</span>
+                <span class="${tier.css} rounded-md px-2 py-0.5 text-[10px] font-bold uppercase">${tierDisplay} (${score.toFixed(0)} pts)</span>
+              </div>
+              <p class="mt-1 truncate text-sm font-bold">${lift.title}</p>
+              <p class="m3-text-variant text-xs">Best: <span class="tabular-nums">${formatWeight(lift.bestSetRawLbs)} &times; ${lift.bestSetReps}</span> (e1RM ${formatWeight(lift.e1rmLbs)})</p>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-3">
+              <button onclick="toggleLiftHidden('${safeTitle}')" class="m3-filter-chip m3-state-layer ${!lift.hiddenFromDashboard ? 'selected' : ''}">
+                <span class="material-symbols-rounded text-[16px]">${!lift.hiddenFromDashboard ? 'visibility' : 'visibility_off'}</span>
+                <span>${!lift.hiddenFromDashboard ? 'Visible' : 'Hidden'}</span>
+              </button>
+
+              <div onclick="toggleLiftInclusion('${safeTitle}')" class="flex cursor-pointer items-center gap-2">
+                <div class="m3-switch ${lift.includeInRank ? 'checked' : ''}" role="switch" aria-checked="${lift.includeInRank}">
+                  <div class="m3-switch-thumb">
+                    ${lift.includeInRank ? '<span class="material-symbols-rounded text-[14px]">check</span>' : ''}
+                  </div>
+                </div>
+                <span class="text-xs font-medium">${lift.includeInRank ? 'Ranked' : 'Excluded'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * AI STRENGTH & RANK COACH ENGINE
+     * ============================================================================
+     */
+    function computeNextTierTarget(lift) {
+      const { nextTier, nextRatioThreshold } = lift.evalResult;
+      if (!nextTier || !nextRatioThreshold) {
+        return { isMaxed: true, deltaE1rmLbs: 0, targetSetHint: 'Max Tier Reached' };
+      }
+
+      const targetE1rmLbs = (nextRatioThreshold * lift.effectiveWeightLbs) / (lift.ageMult * lift.heightMult);
+      const deltaE1rmLbs = Math.max(0.5, targetE1rmLbs - lift.e1rmLbs);
+
+      const dbFactor = (lift.equipment === 'Dumbbell' && lift.calibration.dbDoubleHand) ? 2.0 : 1.0;
+      const totalEquipFactor = (lift.calibration.pulleyMultiplier || 1.0) * dbFactor;
+      const currentCalibratedWt = lift.bestSetRawLbs * totalEquipFactor;
+
+      const neededRepsTotal = Math.ceil(30 * ((targetE1rmLbs / currentCalibratedWt) - 1));
+      const extraReps = Math.max(1, neededRepsTotal - lift.bestSetReps);
+
+      const neededCalibratedWt = targetE1rmLbs / (1 + lift.bestSetReps / 30);
+      const extraRawWtLbs = Math.max(1, (neededCalibratedWt - currentCalibratedWt) / totalEquipFactor);
+
+      const weightStepText = appState.unit === 'kg'
+        ? `+${Math.max(1, Math.round(extraRawWtLbs / KG_TO_LBS))} kg`
+        : `+${Math.max(2.5, Math.ceil(extraRawWtLbs / 2.5) * 2.5)} lbs`;
+
+      const targetSetHint = extraReps <= 3
+        ? `Add +${extraReps} rep${extraReps > 1 ? 's' : ''} at ${formatWeight(lift.bestSetRawLbs)} (or ${weightStepText})`
+        : `Add ${weightStepText} for ${lift.bestSetReps} reps`;
+
+      return {
+        isMaxed: false,
+        nextTierName: nextTier.name,
+        deltaE1rmLbs,
+        extraReps,
+        extraRawWtLbs,
+        targetSetHint
+      };
+    }
+
+    function renderAiCoach(allLifts, rankedLifts, muscleScoresMap) {
+      const goalKey = appState.trainingGoal || 'hypertrophy';
+      const protocol = GOAL_PROTOCOLS[goalKey] || GOAL_PROTOCOLS.hypertrophy;
+
+      const goalTagEl = document.getElementById('coachGoalTag');
+      if (goalTagEl) goalTagEl.textContent = protocol.shortTag;
+
+      const protocolBanner = document.getElementById('goalProtocolBanner');
+      if (protocolBanner) {
+        protocolBanner.innerHTML = `
+          <div>
+            <p class="m3-text-variant text-[11px] font-medium uppercase">Target Rep Range</p>
+            <p class="tabular-nums mt-0.5 text-sm font-bold">${protocol.repRange}</p>
+          </div>
+          <div>
+            <p class="m3-text-variant text-[11px] font-medium uppercase">Rest Interval</p>
+            <p class="tabular-nums mt-0.5 text-sm font-bold m3-text-primary">${protocol.restPeriod}</p>
+          </div>
+          <div>
+            <p class="m3-text-variant text-[11px] font-medium uppercase">Effort / Proximity</p>
+            <p class="mt-0.5 text-sm font-bold" style="color: var(--md-sys-color-success);">${protocol.intensityRir}</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <p class="m3-text-variant text-[11px] font-medium uppercase">Physiological Focus</p>
+            <p class="m3-text-variant mt-0.5 text-xs leading-snug">${protocol.principle}</p>
+          </div>
+        `;
+      }
+
+      const candidatePool = rankedLifts.length > 0 ? rankedLifts : allLifts;
+
+      // Column 1: Fastest Rank-Up Targets
+      const rankUpCandidates = candidatePool
+        .filter(l => l.evalResult.nextTier !== null)
+        .sort((a, b) => b.evalResult.progressPct - a.evalResult.progressPct)
+        .slice(0, 3);
+
+      const rankUpListEl = document.getElementById('coachRankUpList');
+      if (rankUpListEl) {
+        if (rankUpCandidates.length === 0) {
+          rankUpListEl.innerHTML = `<p class="m3-text-variant text-xs">Sync workouts or add lifts to calculate rank-up targets.</p>`;
+        } else {
+          rankUpListEl.innerHTML = rankUpCandidates.map(lift => {
+            const targetInfo = computeNextTierTarget(lift);
+            const safeTitle = lift.title.replace(/'/g, "\\'");
+            return `
+              <div class="m3-surface-high m3-border-variant rounded-xl border p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="truncate text-xs font-bold">${lift.title}</p>
+                  <span class="tabular-nums shrink-0 rounded-md px-2 py-0.5 text-[10px] font-bold" style="background-color: var(--md-sys-color-success-container); color: var(--md-sys-color-on-success-container);">${lift.evalResult.progressPct}% &rarr; ${targetInfo.nextTierName}</span>
+                </div>
+                <p class="m3-text-primary mt-1 text-xs font-medium">${targetInfo.targetSetHint}</p>
+                ${!lift.includeInRank ? `
+                  <button onclick="toggleLiftInclusion('${safeTitle}')" class="m3-btn-tonal m3-state-layer mt-2 h-7 px-2.5 text-[11px]">
+                    + Include in Total Rank
+                  </button>
+                ` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Column 2: Highest-ROI Lifts for Goal
+      const scoredForGoal = allLifts.map(lift => {
+        const lowerTitle = lift.title.toLowerCase();
+        let roiScore = 0;
+        if (protocol.preferEquip.includes(lift.equipment)) roiScore += 25;
+        if (protocol.bonusKeywords.some(k => lowerTitle.includes(k))) roiScore += 30;
+        const mScore = muscleScoresMap[lift.muscle] || 0;
+        if (mScore < 45) roiScore += 25;
+        else if (mScore < 65) roiScore += 12;
+        roiScore += (lift.evalResult.progressPct || 0) * 0.2;
+
+        let rationale = '';
+        if (goalKey === 'hypertrophy') {
+          rationale = `High mechanical tension on ${lift.muscle.toLowerCase()} with stable resistance curve; aim for ${protocol.repRange} at ${protocol.intensityRir}.`;
+        } else if (goalKey === 'strength') {
+          rationale = `High load capacity for ${lift.muscle.toLowerCase()} force output; progress via 4-6 rep top sets with full recovery.`;
+        } else if (goalKey === 'endurance') {
+          rationale = `Continuous tension ideal for ${lift.muscle.toLowerCase()} capillarization; perform ${protocol.repRange} with ${protocol.restPeriod} rest.`;
+        } else if (goalKey === 'recomp') {
+          rationale = `High metabolic demand that protects ${lift.muscle.toLowerCase()} lean mass while your LBM ratio climbs.`;
+        } else if (goalKey === 'longevity') {
+          rationale = `Joint-friendly ${lift.equipment.toLowerCase()} path with low shear stress; use 3-second controlled eccentrics.`;
+        } else {
+          rationale = `Explosive concentric drive for ${lift.muscle.toLowerCase()} power; accelerate each rep with crisp form.`;
+        }
+
+        return { lift, roiScore, rationale };
+      }).sort((a, b) => b.roiScore - a.roiScore).slice(0, 3);
+
+      const roiListEl = document.getElementById('coachRoiList');
+      if (roiListEl) {
+        if (scoredForGoal.length === 0) {
+          roiListEl.innerHTML = `<p class="m3-text-variant text-xs">No lifts loaded yet.</p>`;
+        } else {
+          roiListEl.innerHTML = scoredForGoal.map(({ lift, rationale }) => {
+            const safeTitle = lift.title.replace(/'/g, "\\'");
+            return `
+              <div class="m3-surface-high m3-border-variant rounded-xl border p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="truncate text-xs font-bold">${lift.title}</p>
+                  <span class="shrink-0 rounded-md px-2 py-0.5 text-[10px] font-medium" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">${lift.muscle}</span>
+                </div>
+                <p class="m3-text-variant mt-1 text-xs leading-snug">${rationale}</p>
+                ${!lift.includeInRank ? `
+                  <button onclick="toggleLiftInclusion('${safeTitle}')" class="m3-btn-tonal m3-state-layer mt-2 h-7 px-2.5 text-[11px]">
+                    + Add to Total Rank
+                  </button>
+                ` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Column 3: Muscle Balance & Bottlenecks
+      const balanceInsights = [];
+      const muscles = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs'];
+      const activeMuscles = muscles.map(m => ({ name: m, score: muscleScoresMap[m] || 0 }));
+      const rankedMuscles = activeMuscles.filter(m => m.score > 0).sort((a, b) => a.score - b.score);
+
+      if (rankedMuscles.length > 0) {
+        const weakest = rankedMuscles[0];
+        const strongest = rankedMuscles[rankedMuscles.length - 1];
+        if (strongest.score - weakest.score >= 10) {
+          balanceInsights.push({
+            title: `Composite Bottleneck: ${weakest.name} (${weakest.score.toFixed(0)} pts)`,
+            body: `Your ${weakest.name.toLowerCase()} trails your ${strongest.name.toLowerCase()} (${strongest.score.toFixed(0)} pts) by ${(strongest.score - weakest.score).toFixed(0)} pts. Adding 2 working sets per week for ${weakest.name.toLowerCase()} will lift your Overall Rank fastest.`
+          });
+        }
+      }
+
+      const chestScore = muscleScoresMap['Chest'] || 0;
+      const backScore = muscleScoresMap['Back'] || 0;
+      if (chestScore > 0 && backScore > 0) {
+        if (chestScore - backScore >= 8) {
+          balanceInsights.push({
+            title: 'Push-Dominant Imbalance Detected',
+            body: `Chest (${chestScore.toFixed(0)} pts) outpaces Back (${backScore.toFixed(0)} pts). Prioritize horizontal rows and rear-delt pulls to protect shoulder posture and balance your upper-body score.`
+          });
+        } else if (backScore - chestScore >= 8) {
+          balanceInsights.push({
+            title: 'Pull-Dominant Upper Body',
+            body: `Back (${backScore.toFixed(0)} pts) leads Chest (${chestScore.toFixed(0)} pts). Great for shoulder health; adding incline pressing volume can boost your composite score.`
+          });
+        } else {
+          balanceInsights.push({
+            title: 'Balanced Push / Pull Symmetry',
+            body: `Chest (${chestScore.toFixed(0)} pts) and Back (${backScore.toFixed(0)} pts) are tightly balanced within 8 points, supporting strong joint health.`
+          });
+        }
+      }
+
+      const excludedStrongLifts = allLifts
+        .filter(l => !l.includeInRank && l.evalResult.score >= 45)
+        .sort((a, b) => b.evalResult.score - a.evalResult.score);
+
+      if (excludedStrongLifts.length > 0) {
+        const topEx = excludedStrongLifts[0];
+        balanceInsights.push({
+          title: `Excluded High-Rank Lift: ${topEx.title}`,
+          body: `Currently scoring ${topEx.evalResult.score.toFixed(0)} pts (${topEx.evalResult.tierDisplay}) but excluded from your Total Rank. Toggle it on if it is a core staple.`
+        });
+      }
+
+      if (balanceInsights.length === 0) {
+        balanceInsights.push({
+          title: 'Well-Rounded Muscle Profile',
+          body: 'Your active lifts show consistent progression across muscle groups. Keep progressive overload steady across your top compound movements.'
+        });
+      }
+
+      const balanceListEl = document.getElementById('coachBalanceList');
+      if (balanceListEl) {
+        balanceListEl.innerHTML = balanceInsights.slice(0, 3).map(item => `
+          <div class="m3-surface-high m3-border-variant rounded-xl border p-3">
+            <p class="m3-text-primary text-xs font-bold">${item.title}</p>
+            <p class="m3-text-variant mt-1 text-xs leading-snug">${item.body}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function askCoachPreset(promptText) {
+      const qInput = document.getElementById('coachQuestionInput');
+      if (qInput) {
+        qInput.value = promptText;
+        handleAskCoach();
+      }
+    }
+
+    async function handleAskCoach() {
+      const qInput = document.getElementById('coachQuestionInput');
+      const question = qInput ? qInput.value.trim() : '';
+      if (!question) return;
+
+      const responseBox = document.getElementById('coachAiResponseBox');
+      const askBtn = document.getElementById('askCoachBtn');
+      if (responseBox) responseBox.classList.remove('hidden');
+      if (askBtn) {
+        askBtn.disabled = true;
+        const lbl = askBtn.querySelector('span:last-child');
+        if (lbl) lbl.textContent = 'Thinking...';
+      }
+
+      const allLifts = analyzeAllExercises();
+      const rankedLifts = allLifts.filter(l => l.includeInRank);
+      const goalKey = appState.trainingGoal || 'hypertrophy';
+      const protocol = GOAL_PROTOCOLS[goalKey] || GOAL_PROTOCOLS.hypertrophy;
+
+      const geminiInput = document.getElementById('geminiKeyInput');
+      const geminiKey = (appState.geminiKey || (geminiInput ? geminiInput.value : '') || '').trim();
+
+      if (geminiKey && responseBox) {
+        try {
+          const summaryLifts = allLifts.slice(0, 15).map(l =>
+            `${l.title} [${l.muscle}, ${l.equipment}]: ${l.evalResult.tierDisplay} (${l.evalResult.score.toFixed(1)} pts, best ${formatWeight(l.bestSetRawLbs)} x ${l.bestSetReps}, inRank=${l.includeInRank})`
+          ).join('\n');
+
+          const systemPrompt = `You are an evidence-based strength and physique coach inside the IronRank fitness app. Give concise, practical, science-backed advice tailored to the user's goal (${protocol.label}: ${protocol.repRange}, ${protocol.restPeriod} rest, ${protocol.intensityRir}) and their exact lift rankings. Use clean bullet points and avoid em dashes.`;
+          const userPrompt = `User Profile: Age ${appState.age}, Height ${appState.heightInches} in, Scoring Mode: ${appState.scoringMode}.\nSelected Goal: ${protocol.label}\nCurrent Lifts:\n${summaryLifts}\n\nUser Question: ${question}`;
+
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(geminiKey)}`;
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: userPrompt }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] }
+            })
+          });
+
+          if (!res.ok) throw new Error(`Gemini API returned status ${res.status}`);
+
+          const data = await res.json();
+          const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!aiText) throw new Error('Empty response from Gemini API.');
+
+          const formattedHtml = aiText
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\n/g, '<br>');
+
+          responseBox.innerHTML = `
+            <div class="mb-2 flex items-center justify-between border-b m3-border-variant pb-2">
+              <span class="m3-text-primary text-xs font-bold">Gemini AI Coach Response (${protocol.shortTag})</span>
+              <button onclick="document.getElementById('coachAiResponseBox').classList.add('hidden')" class="m3-btn-text px-2 py-0.5 text-xs">Dismiss</button>
+            </div>
+            <div>${formattedHtml}</div>
+          `;
+        } catch (err) {
+          responseBox.innerHTML = `<p class="mb-2 font-medium" style="color: var(--md-sys-color-error);">Gemini API note: ${err.message}. Showing built-in coach analysis:</p>${buildLocalCoachReply(question, allLifts, rankedLifts, protocol)}`;
+        } finally {
+          if (askBtn) {
+            askBtn.disabled = false;
+            const lbl = askBtn.querySelector('span:last-child');
+            if (lbl) lbl.textContent = 'Analyze';
+          }
+        }
+      } else if (responseBox) {
+        responseBox.innerHTML = `
+          <div class="mb-2 flex items-center justify-between border-b m3-border-variant pb-2">
+            <span class="m3-text-primary text-xs font-bold">Science Coach Analysis (${protocol.shortTag})</span>
+            <button onclick="document.getElementById('coachAiResponseBox').classList.add('hidden')" class="m3-btn-text px-2 py-0.5 text-xs">Dismiss</button>
+          </div>
+          ${buildLocalCoachReply(question, allLifts, rankedLifts, protocol)}
+        `;
+        if (askBtn) {
+          askBtn.disabled = false;
+          const lbl = askBtn.querySelector('span:last-child');
+          if (lbl) lbl.textContent = 'Analyze';
+        }
+      }
+    }
+
+    function buildLocalCoachReply(question, allLifts, rankedLifts, protocol) {
+      const pool = rankedLifts.length > 0 ? rankedLifts : allLifts;
+      const closest = [...pool]
+        .filter(l => l.evalResult.nextTier)
+        .sort((a, b) => b.evalResult.progressPct - a.evalResult.progressPct)
+        .slice(0, 3);
+
+      const topLines = closest.map(l => {
+        const t = computeNextTierTarget(l);
+        return `<li><strong>${l.title}</strong> (${l.evalResult.tierDisplay}): ${t.targetSetHint} using <strong class="m3-text-primary">${protocol.repRange}</strong> with ${protocol.restPeriod} rest.</li>`;
+      }).join('');
+
+      return `
+        <p class="m3-text-variant">Based on your <strong style="color: var(--md-sys-color-on-surface);">${protocol.label}</strong> goal (${protocol.principle}) and your question <em>"${question}"</em>:</p>
+        <ul class="mt-2 list-disc space-y-1.5 pl-4">
+          ${topLines || '<li>Log or sync at least one working set per muscle group to generate personalized set targets.</li>'}
+          <li><strong>Progression Rule:</strong> Once you hit the top of your ${protocol.repRange} target range at ${protocol.intensityRir}, increase load by the smallest available stack or dumbbell increment on your next session.</li>
+        </ul>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * MASTER DASHBOARD RENDERER
+     * ============================================================================
+     */
+    function renderDashboard() {
+      const modeBadge = document.getElementById('dataModeBadge');
+      const statusDot = document.getElementById('dataStatusDot');
+      if (appState.isDemoMode) {
+        if (modeBadge) {
+          modeBadge.textContent = 'Demo Mode';
+          modeBadge.style.backgroundColor = 'var(--md-sys-color-tertiary-container)';
+          modeBadge.style.color = 'var(--md-sys-color-on-tertiary-container)';
+        }
+        if (statusDot) {
+          statusDot.style.backgroundColor = 'var(--md-sys-color-tertiary)';
+          statusDot.title = 'Demo Mode';
+        }
+      } else {
+        if (modeBadge) {
+          modeBadge.textContent = 'Hevy Pro Live';
+          modeBadge.style.backgroundColor = 'var(--md-sys-color-success-container)';
+          modeBadge.style.color = 'var(--md-sys-color-on-success-container)';
+        }
+        if (statusDot) {
+          statusDot.style.backgroundColor = 'var(--md-sys-color-success)';
+          statusDot.title = 'Hevy Pro Live';
+        }
+      }
+
+      // 1. Update Biometrics Summary Cards safely
+      const latestComp = getRollingBodyComp(new Date().toISOString());
+      const latestMetrics = computeBodyMetrics(latestComp.weightLbs, latestComp.bfPercent);
+
+      const rollingWeightEl = document.getElementById('rollingWeightDisplay');
+      if (rollingWeightEl) {
+        rollingWeightEl.innerHTML = `${appState.unit === 'kg' ? (latestMetrics.weightLbs / KG_TO_LBS).toFixed(1) : latestMetrics.weightLbs.toFixed(1)} <span class="m3-text-variant font-sans text-xs font-normal">${appState.unit}</span>`;
+      }
+      const weightSourceEl = document.getElementById('weightSourceTag');
+      if (weightSourceEl) weightSourceEl.textContent = latestComp.source;
+      const weightDeltaEl = document.getElementById('weightDeltaDisplay');
+      if (weightDeltaEl) weightDeltaEl.textContent = latestComp.hasBf ? 'BF% synced' : 'Scale weight';
+
+      const rollingBfEl = document.getElementById('rollingBfDisplay');
+      if (rollingBfEl) {
+        rollingBfEl.innerHTML = `${latestMetrics.bfPercent.toFixed(1)}<span class="m3-text-variant font-sans text-sm font-medium">%</span>`;
+      }
+      const lbmEl = document.getElementById('lbmDisplay');
+      if (lbmEl) {
+        lbmEl.innerHTML = `Lean Mass: <span class="tabular-nums font-bold" style="color: var(--md-sys-color-on-surface);">${formatWeight(latestMetrics.lbmLbs)}</span>`;
+      }
+
+      const ffmiEl = document.getElementById('ffmiDisplay');
+      if (ffmiEl) {
+        ffmiEl.innerHTML = `${latestMetrics.ffmi.toFixed(1)} <span class="m3-text-variant font-sans text-xs font-normal">FFMI</span>`;
+      }
+      const effWeightEl = document.getElementById('effectiveWeightDisplay');
+      if (effWeightEl) {
+        effWeightEl.innerHTML = `Effective Wt: <span class="tabular-nums font-bold m3-text-primary">${formatWeight(latestMetrics.effectiveWeightLbs)}</span>`;
+      }
+
+      // 2. Analyze all lifts & partition Ranked vs Hidden
+      const allLifts = analyzeAllExercises();
+      const rankedLifts = allLifts.filter(l => l.includeInRank);
+      const hiddenCount = allLifts.filter(l => l.hiddenFromDashboard).length;
+
+      const rankedBadgeEl = document.getElementById('rankedCountBadge');
+      if (rankedBadgeEl) rankedBadgeEl.textContent = `${rankedLifts.length}/${allLifts.length}`;
+      const contributingPillEl = document.getElementById('overallContributingPill');
+      if (contributingPillEl) contributingPillEl.textContent = `${rankedLifts.length} lift${rankedLifts.length === 1 ? '' : 's'} counted`;
+      const showHiddenLblEl = document.getElementById('showHiddenLabel');
+      if (showHiddenLblEl) showHiddenLblEl.textContent = `Show Hidden (${hiddenCount})`;
+
+      // 3. Calculate Overall Composite Rank & Muscle Group Scores
+      const muscles = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs'];
+      const muscleScoresMap = {};
+      const muscleStripEl = document.getElementById('muscleSummaryStrip');
+      if (muscleStripEl) muscleStripEl.innerHTML = '';
+
+      let muscleScoreSum = 0;
+      let activeMuscleCount = 0;
+
+      for (const m of muscles) {
+        const mRankedLifts = rankedLifts.filter(l => l.muscle === m).sort((a, b) => b.evalResult.score - a.evalResult.score);
+        let mScore = 0;
+        if (mRankedLifts.length > 0) {
+          const topTwo = mRankedLifts.slice(0, 2);
+          mScore = topTwo.reduce((acc, l) => acc + l.evalResult.score, 0) / topTwo.length;
+          muscleScoreSum += mScore;
+          activeMuscleCount++;
+        }
+        muscleScoresMap[m] = mScore;
+
+        const mEval = evaluateRatioScore(mScore / 100, [0, 0.20, 0.38, 0.55, 0.72, 0.86, 0.96]);
+        if (muscleStripEl) {
+          muscleStripEl.innerHTML += `
+            <div onclick="setMuscleFilter('${m}')" class="m3-surface-container m3-border-variant m3-state-layer cursor-pointer rounded-2xl border p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="m3-text-variant text-xs font-medium">${m}</span>
+                <span class="tabular-nums text-[11px] font-bold">${mRankedLifts.length > 0 ? mScore.toFixed(0) + ' pts' : '—'}</span>
+              </div>
+              <div class="mt-2 flex items-center gap-1.5">
+                ${mRankedLifts.length > 0
+                  ? `<span class="${mEval.tier.css} rounded-md px-2 py-0.5 text-[10px] font-bold uppercase">${mEval.tierDisplay}</span>`
+                  : `<span class="m3-text-variant text-xs">No active lifts</span>`
+                }
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const overallScore = activeMuscleCount > 0 ? (muscleScoreSum / activeMuscleCount) : 0;
+      const overallEval = evaluateRatioScore(overallScore / 100, [0, 0.20, 0.38, 0.55, 0.72, 0.86, 0.96]);
+
+      const overallBadge = document.getElementById('overallTierBadge');
+      if (overallBadge) {
+        overallBadge.className = `${overallEval.tier.css} shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase sm:text-sm`;
+        overallBadge.textContent = rankedLifts.length > 0 ? overallEval.tierDisplay : 'Unranked';
+      }
+
+      const overallScoreEl = document.getElementById('overallScoreValue');
+      if (overallScoreEl) {
+        overallScoreEl.innerHTML = `${overallScore.toFixed(1)} <span class="m3-text-variant font-sans text-xs font-normal">pts</span>`;
+      }
+
+      const percentileEst = Math.max(1, Math.min(99, Math.round(100 - overallScore * 0.92)));
+      const overallSubEl = document.getElementById('overallSubtext');
+      if (overallSubEl) {
+        overallSubEl.textContent = rankedLifts.length > 0
+          ? `Est. Top ${percentileEst}% for age ${appState.age} & ${appState.scoringMode === 'lbm' ? 'lean mass' : 'bodyweight'}`
+          : 'Include at least 1 lift to compute composite rank';
+      }
+
+      const overallCurrEl = document.getElementById('overallCurrentLabel');
+      if (overallCurrEl) overallCurrEl.textContent = overallEval.tier.name;
+      const overallNextEl = document.getElementById('overallNextLabel');
+      if (overallNextEl) {
+        overallNextEl.textContent = overallEval.nextTier
+          ? `Next: ${overallEval.nextTier.name} (${overallEval.nextTier.minScore.toFixed(0)} pts)`
+          : 'Max Tier Reached';
+      }
+      const overallBarEl = document.getElementById('overallProgressBar');
+      if (overallBarEl) overallBarEl.style.width = `${overallEval.progressPct}%`;
+
+      // 4. Render AI Strength & Rank Coach
+      renderAiCoach(allLifts, rankedLifts, muscleScoresMap);
+
+      // 5. Filter & Sort Visible Lift Cards
+      const equipFilter = appState.selectedEquipment || 'All';
+      const sortEl = document.getElementById('sortFilter');
+      const sortFilter = sortEl ? sortEl.value : 'rankDesc';
+
+      let filteredLifts = allLifts.filter(l => {
+        if (!appState.showHidden && l.hiddenFromDashboard) return false;
+        if (appState.selectedMuscle !== 'All' && l.muscle !== appState.selectedMuscle) return false;
+        if (equipFilter !== 'All' && l.equipment !== equipFilter) return false;
+        return true;
+      });
+
+      filteredLifts.sort((a, b) => {
+        if (sortFilter === 'rankDesc') return b.evalResult.score - a.evalResult.score;
+        if (sortFilter === 'closestNext') return b.evalResult.progressPct - a.evalResult.progressPct;
+        if (sortFilter === 'e1rmDesc') return b.e1rmLbs - a.e1rmLbs;
+        if (sortFilter === 'recent') return new Date(b.workoutDate) - new Date(a.workoutDate);
+        return 0;
+      });
+
+      const gridEl = document.getElementById('liftsGrid');
+      const emptyEl = document.getElementById('emptyState');
+      if (!gridEl || !emptyEl) return;
+
+      if (filteredLifts.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.innerHTML = filteredLifts.map((lift, idx) => {
+        const cardCalId = `cal-drawer-${idx}`;
+        const { tier, tierDisplay, nextTier, progressPct, score, nextRatioThreshold } = lift.evalResult;
+        const dateStr = new Date(lift.workoutDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+
+        let nextGoalHint = 'Peak Tier Achieved';
+        if (nextTier && nextRatioThreshold) {
+          const targetE1rmLbs = (nextRatioThreshold * lift.effectiveWeightLbs) / (lift.ageMult * lift.heightMult);
+          const deltaLbs = Math.max(1, targetE1rmLbs - lift.e1rmLbs);
+          nextGoalHint = `+${formatWeight(deltaLbs)} e1RM to ${nextTier.name}`;
+        }
+
+        const safeTitle = lift.title.replace(/'/g, "\\'");
+
+        return `
+          <article class="m3-surface-container m3-border-variant flex flex-col justify-between rounded-3xl border p-5 transition ${lift.hiddenFromDashboard ? 'opacity-65' : ''}">
+            <div>
+              <!-- Card Header: Badges & Rank Pill -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="m3-surface-highest rounded-md px-2 py-0.5 text-[11px] font-medium">${lift.muscle}</span>
+                    <span class="rounded-md px-2 py-0.5 text-[11px] font-medium" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">${lift.equipment}</span>
+                    ${lift.calibration.pulleyMultiplier !== 1 ? `<span class="rounded-md px-2 py-0.5 text-[11px] font-medium" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">${lift.calibration.pulleyMultiplier}x Pulley</span>` : ''}
+                    ${lift.hiddenFromDashboard ? `<span class="rounded-md px-2 py-0.5 text-[11px] font-medium" style="background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container);">Hidden</span>` : ''}
+                    <span class="m3-text-variant text-[11px]">&bull; ${dateStr}</span>
+                  </div>
+                  <h3 class="mt-1.5 truncate text-base font-bold sm:text-lg" title="${lift.title}">${lift.title}</h3>
+                </div>
+
+                <div class="shrink-0 text-right">
+                  <span class="${tier.css} inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl px-3 py-1 text-xs font-bold uppercase tracking-wide">
+                    <span class="material-symbols-rounded icon-filled text-[15px]">${tier.icon}</span>
+                    <span>${tierDisplay}</span>
+                  </span>
+                  <p class="tabular-nums m3-text-variant mt-1 text-xs font-medium">${score.toFixed(1)} pts</p>
+                </div>
+              </div>
+
+              <!-- 3-Column Metrics Strip -->
+              <div class="m3-surface-low m3-border-variant mt-4 grid grid-cols-3 gap-2 rounded-2xl border p-3">
+                <div>
+                  <p class="m3-text-variant text-[11px] font-medium">Best Set</p>
+                  <p class="tabular-nums mt-0.5 text-xs font-bold sm:text-sm">${formatWeight(lift.bestSetRawLbs)} &times; ${lift.bestSetReps}</p>
+                </div>
+                <div>
+                  <p class="m3-text-variant text-[11px] font-medium">Calibrated e1RM</p>
+                  <p class="tabular-nums m3-text-primary mt-0.5 text-xs font-bold sm:text-sm">${formatWeight(lift.e1rmLbs)}</p>
+                </div>
+                <div>
+                  <p class="m3-text-variant text-[11px] font-medium">Adj. BW Ratio</p>
+                  <p class="tabular-nums mt-0.5 text-xs font-bold sm:text-sm">${lift.adjustedRatio.toFixed(2)}x</p>
+                </div>
+              </div>
+
+              <!-- M3 Linear Progress Indicator to Next Tier -->
+              <div class="mt-4">
+                <div class="m3-text-variant mb-1.5 flex items-center justify-between text-xs font-medium">
+                  <span>Tier Progress (${progressPct}%)</span>
+                  <span class="tabular-nums">${nextGoalHint}</span>
+                </div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full" style="background-color: var(--md-sys-color-surface-container-highest);">
+                  <div class="h-full rounded-full transition-all duration-500" style="width: ${progressPct}%; background-color: var(--md-sys-color-primary);"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer: M3 Switch (In Total Rank), Hide Button & Calibrate Button -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t m3-border-variant pt-3">
+              <div onclick="toggleLiftInclusion('${safeTitle}')" class="flex cursor-pointer items-center gap-2.5" title="Include or exclude this lift from Overall Composite Rank">
+                <div class="m3-switch ${lift.includeInRank ? 'checked' : ''}" role="switch" aria-checked="${lift.includeInRank}">
+                  <div class="m3-switch-thumb">
+                    ${lift.includeInRank ? '<span class="material-symbols-rounded text-[14px]">check</span>' : ''}
+                  </div>
+                </div>
+                <span class="text-xs font-medium">${lift.includeInRank ? 'In Total Rank' : 'Excluded'}</span>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button onclick="toggleLiftHidden('${safeTitle}')" class="m3-btn-text m3-state-layer flex h-8 items-center gap-1 px-2.5 text-xs" title="Hide or show on dashboard">
+                  <span class="material-symbols-rounded text-[16px]">${lift.hiddenFromDashboard ? 'visibility' : 'visibility_off'}</span>
+                  <span>${lift.hiddenFromDashboard ? 'Unhide' : 'Hide'}</span>
+                </button>
+
+                <button onclick="toggleCardCalibration('${cardCalId}')" class="m3-btn-tonal m3-state-layer flex h-8 items-center gap-1 px-3 text-xs">
+                  <span class="material-symbols-rounded text-[16px]">tune</span>
+                  <span>Calibrate</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Expandable Calibration Surface -->
+            <div id="${cardCalId}" class="m3-surface-high m3-border-variant mt-3 hidden space-y-3 rounded-2xl border p-3.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="m3-text-variant font-medium">Pulley / Machine Leverage:</label>
+                <select onchange="updateCalibration('${safeTitle}', 'pulleyMultiplier', parseFloat(this.value))" class="m3-surface-container m3-border-variant rounded-lg border px-2.5 py-1 text-xs">
+                  <option value="0.5" ${lift.calibration.pulleyMultiplier === 0.5 ? 'selected' : ''}>0.5x (2:1 Double Pulley)</option>
+                  <option value="0.75" ${lift.calibration.pulleyMultiplier === 0.75 ? 'selected' : ''}>0.75x (Light Stack)</option>
+                  <option value="1" ${lift.calibration.pulleyMultiplier === 1 ? 'selected' : ''}>1.0x (Standard 1:1)</option>
+                  <option value="1.25" ${lift.calibration.pulleyMultiplier === 1.25 ? 'selected' : ''}>1.25x (Heavy Cam)</option>
+                </select>
+              </div>
+
+              ${lift.equipment === 'Dumbbell' ? `
+                <label class="flex cursor-pointer items-center justify-between gap-2">
+                  <span class="m3-text-variant">Hevy logs single-hand dumbbell weight (2x pair):</span>
+                  <input type="checkbox" ${lift.calibration.dbDoubleHand ? 'checked' : ''} onchange="updateCalibration('${safeTitle}', 'dbDoubleHand', this.checked)" class="h-4 w-4 rounded" />
+                </label>
+              ` : ''}
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="m3-text-variant font-medium">Muscle Group Category:</label>
+                <select onchange="updateCalibration('${safeTitle}', 'customMuscle', this.value)" class="m3-surface-container m3-border-variant rounded-lg border px-2.5 py-1 text-xs">
+                  ${muscles.map(m => `<option value="${m}" ${lift.muscle === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
